@@ -28,7 +28,7 @@ Target: under 30 minutes, including verification. If it takes longer, reduce the
 
    ```bash
    node build.mjs
-   ```立
+   ```
 
    Expected: `BUILD OK`, `STATUS OK`, `CHANGES OK`; zero missing links.
 4. **Preview (3 min).** Open `dist/index.html` and `dist/changes.html` locally. Check:
