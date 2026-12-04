@@ -28,7 +28,7 @@ Target: under 30 minutes, including verification. If it takes longer, reduce the
 
    ```bash
    node build.mjs
-   ```
+   ```立
 
    Expected: `BUILD OK`, `STATUS OK`, `CHANGES OK`; zero missing links.
 4. **Preview (3 min).** Open `dist/index.html` and `dist/changes.html` locally. Check:
@@ -59,7 +59,7 @@ Target: under 30 minutes, including verification. If it takes longer, reduce the
 | --- | --- | --- | --- | --- |
 | 2026-12-04 | First manual deploy | v1 · `69626491-73ef-4008-97fe-ccf47f74dadb` | succeeded | Public root, 6 routes, 4 assets, and 404 checked |
 | 2026-12-04 | Rollback drill | v2 → v1 · `70725876-7606-4d57-a23a-4f962325880e` | rolled_back | Root and `/changes/` remained 200 after rollback |
-| 2026-12-04 | Final deploy | v3 · `fb365f5f-de1c-4349-bfc8-91667e44b81c` | succeeded | Current live release |
+| 2026-12-04 | Final deploy | v4 · `6076ccb5-2ad1-4a87-8d97-f7d0c370bb9d` | succeeded | Current live release |
 
 ## Stop conditions
 
