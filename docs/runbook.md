@@ -1,6 +1,6 @@
 # 30-minute update and rollback runbook
 
-Scope: public static site `agentreadylab-site`. No server login, no database, no live API. One update = one status refresh + one changelog entry + one manual deploy.
+Scope: public static site `agentreadylab-site`. One update = one status refresh + one changelog entry + one build + one operator deploy. The public repository is the source of truth; publishing is an operator-only manual step.
 
 Target: under 30 minutes, including verification. If it takes longer, reduce the update scope rather than editing more pages by hand.
 
@@ -8,8 +8,8 @@ Target: under 30 minutes, including verification. If it takes longer, reduce the
 
 - Node.js 20 or newer.
 - Write access to `geass96/agentreadylab-site`.
-- The Pages workflow is green on `main`.
-- You have the current live URL open in a private browser window.
+- Operator access to the static hosting deployment record, including its previous-release pointer.
+- The live URL open in a private browser window: `https://agentreadylab.geis.de5.net/`.
 
 ## Update (about 20 minutes)
 
@@ -36,31 +36,35 @@ Target: under 30 minutes, including verification. If it takes longer, reduce the
    - the new change appears once;
    - no horizontal scroll at 390 px;
    - no browser console CSP errors.
-5. **Publish (2 min).** Commit to `main` with a message such as `status: refresh 2026-12` and push. The Pages workflow builds `dist/` and deploys it.
-6. **Verify live (5 min).**
-   - Workflow run is green.
-   - `https://geass96.github.io/agentreadylab-site/` returns 200.
+5. **Publish source (1 min).** Commit to `main` with a message such as `status: refresh 2026-12` and push. This updates the public source; it does not publish the live site by itself.
+6. **Publish the built site (2 min).** Package the contents of `dist/` (the archive root must contain `index.html`) and submit it through the operator deployment record. Keep the previous release pointer; it is the rollback target.
+7. **Verify live (5 min).**
+   - `https://agentreadylab.geis.de5.net/` returns 200.
+   - `/changes`, `/changes/`, `/system`, `/knowledge`, `/recovery`, `/risk`, `/product` return 200.
+   - `/data/status.json` and `/assets/styles.css` return 200; an unknown path returns 404.
    - The new status and change are visible after a hard refresh.
-   - If the custom domain is configured, repeat against `https://agentreadylab.geis.de5.net/`.
+   - Response headers include `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Permissions-Policy`.
 
 ## Rollback (about 10 minutes)
 
-1. Open the last green deployment / commit on `main`.
-2. Revert the change commit (GitHub UI “Revert” or `git revert <sha>`), or re-run the previous workflow from **Actions → Deploy static site → Run workflow** on the last good commit.
-3. Wait for the workflow to finish; confirm the previous status/change is back.
+1. Open the current successful deployment record and confirm its previous-release pointer.
+2. Trigger the record's rollback action; it switches the site back to the previous release and runs the origin check.
+3. Confirm the live root, `/changes/`, and one deep route still return 200; confirm an unknown path still returns 404.
 4. Record the rollback in `data/changes.md` with type `回滚`, the reason, verification, and status.
-5. If the rollback itself fails, stop editing and use the last known-good artifact from the Actions run; do not hand-edit `dist/`.
+5. If the rollback itself fails, stop editing. Do not hand-edit `dist/`; restore the last known-good release directory or re-publish the last known-good artifact.
 
 ## Verification record
 
-| Date | Action | Commit / run | Result | Notes |
+| Date | Action | Release / job | Result | Notes |
 | --- | --- | --- | --- | --- |
-| 2026-12-04 | First manual deploy | pending | pending | GitHub Pages project URL; custom domain DNS still pending |
-| 2026-12-04 | First rollback drill | pending | pending | Revert the deploy commit and redeploy previous artifact |
+| 2026-12-04 | First manual deploy | v1 · `69626491-73ef-4008-97fe-ccf47f74dadb` | succeeded | Public root, 6 routes, 4 assets, and 404 checked |
+| 2026-12-04 | Rollback drill | v2 → v1 · `70725876-7606-4d57-a23a-4f962325880e` | rolled_back | Root and `/changes/` remained 200 after rollback |
+| 2026-12-04 | Final deploy | v3 · `fb365f5f-de1c-4349-bfc8-91667e44b81c` | succeeded | Current live release |
 
 ## Stop conditions
 
 - A secret or personal datum appears in the diff: stop, remove it, rotate if needed, and do not push.
 - `status.json` needs a field outside the six-key allowlist: change the schema and build validator first; do not sneak it in.
 - The update would take more than 30 minutes: cut the change to one status value or defer it.
-- Pages deployment fails twice with the same error: stop, inspect the workflow log, and roll back to the last green commit.
+- Deployment fails twice with the same error: stop, inspect the deployment log, and switch back to the last known-good release.
+- Live verification shows a 5xx, a certificate error, or a route that only works with a trailing slash: stop and roll back before editing more content.
