@@ -59,7 +59,8 @@ Target: under 30 minutes, including verification. If it takes longer, reduce the
 | --- | --- | --- | --- | --- |
 | 2026-12-04 | First manual deploy | v1 · `69626491-73ef-4008-97fe-ccf47f74dadb` | succeeded | Public root, 6 routes, 4 assets, and 404 checked |
 | 2026-12-04 | Rollback drill | v2 → v1 · `70725876-7606-4d57-a23a-4f962325880e` | rolled_back | Root and `/changes/` remained 200 after rollback |
-| 2026-12-04 | Final deploy | v4 · `6076ccb5-2ad1-4a87-8d97-f7d0c370bb9d` | succeeded | Current live release |
+| 2026-12-04 | Final deploy | v4 · `6076ccb5-2ad1-4a87-8d97-f7d0c370bb9d` | succeeded | Previous live release; 9 changes |
+| 2026-12-04 | Wording fix | v5 · `f3a495c8-325c-4d5c-ac6f-e05787a417f0` | succeeded | Current live release; 10 changes, secret scanning wording corrected |
 
 ## Stop conditions
 
