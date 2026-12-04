@@ -61,7 +61,8 @@ Target: under 30 minutes, including verification. If it takes longer, reduce the
 | 2026-12-04 | Rollback drill | v2 → v1 · `70725876-7606-4d57-a23a-4f962325880e` | rolled_back | Root and `/changes/` remained 200 after rollback |
 | 2026-12-04 | Final deploy | v4 · `6076ccb5-2ad1-4a87-8d97-f7d0c370bb9d` | succeeded | Previous live release; 9 changes |
 | 2026-12-04 | Wording fix | v5 · `f3a495c8-325c-4d5c-ac6f-e05787a417f0` | succeeded | P7 final release; 10 changes, secret scanning wording corrected; P9 rollback target |
-| 2026-12-04 | P9 G3 deploy | v1 · `6c95b7b8-7692-4698-af2a-08d073e7c2c6` | succeeded | 14-entry `agentreadylab-dist-v1.zip`, SHA-256 `59e395a4…`; 11 changes, 199 cards / 27 projects / 160 active; GitHub contact; live routes, status, headers, leaks, and Lighthouse rechecked |
+| 2026-12-04 | P9 G3 deploy | v1 · `6c95b7b8-7692-4698-af2a-08d073e7c2c6` | succeeded | 14-entry `agentreadylab-dist-v1.zip`, SHA-256 `59e395a4…`; 11 changes, 199 cards / 27 projects / 160 active; GitHub contact |
+| 2026-12-04 | P9 changelog fix | v1 · `d9661256-a0f3-4348-aa76-e5b6f45e3cee` | succeeded | Current live release; changelog status changed from候选 to已发布; SHA-256 `3d0bcbfe…`; routes, status, headers, leaks, and 404 rechecked |
 
 ## Stop conditions
 

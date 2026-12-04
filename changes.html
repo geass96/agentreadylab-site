@@ -2,6 +2,8 @@
 <html lang="zh-CN" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>变更：说不清怎么回滚，就不是变更，是下注 — Agent-ready Infrastructure Lab</title>
 <link rel="canonical" href="https://agentreadylab.geis.de5.net/changes.html">
@@ -86,13 +88,13 @@
 
       <section class="section" id="now">
         <h2>当前状态：先看现在，再看历史</h2>
-        <p>页面只显示截至 <span data-status="last_verified"></span> 的粗粒度状态；精确调度时刻、快照 ID 和内部路径不公开。当前状态以 <a href="data/status.json">status.json</a> 与最近核验为准，不以旧 README 段落为准。</p>
+        <p>页面只显示截至 <span data-status="last_verified">2026-12-04</span> 的粗粒度状态；精确调度时刻、快照 ID 和内部路径不公开。当前状态以 <a href="data/status.json">status.json</a> 与最近核验为准，不以旧 README 段落为准。</p>
         <div class="table-like" role="table" aria-label="当前状态">
           <div class="row head" role="row"><span>对象</span><span>当前</span><span>备注</span></div>
-          <div class="row" role="row"><span data-label="对象"><strong>主备份</strong></span><span data-label="当前"><span data-status="last_backup"></span></span><span data-label="备注">最后成功月；精确时刻和体积见恢复证据</span></div>
-          <div class="row" role="row"><span data-label="对象"><strong>第二副本</strong></span><span data-label="当前"><span data-status="last_incremental_copy"></span></span><span data-label="备注">最后复制月；目标落后主库最新 daily</span></div>
-          <div class="row" role="row"><span data-label="对象"><strong>知识卡</strong></span><span data-label="当前"><span data-status="cards"></span></span><span data-label="备注">其中 53 张有核验日期；37 张缺日期</span></div>
-          <div class="row" role="row"><span data-label="对象"><strong>未关闭风险</strong></span><span data-label="当前"><span data-status="open_risks"></span></span><span data-label="备注">R1–R10；最后恢复演练：<span data-status="last_restore_drill"></span></span></div>
+          <div class="row" role="row"><span data-label="对象"><strong>主备份</strong></span><span data-label="当前"><span data-status="last_backup">2026-12</span></span><span data-label="备注">最后成功月；精确时刻和体积见恢复证据</span></div>
+          <div class="row" role="row"><span data-label="对象"><strong>第二副本</strong></span><span data-label="当前"><span data-status="last_incremental_copy">2026-12</span></span><span data-label="备注">最后复制月；目标落后主库最新 daily</span></div>
+          <div class="row" role="row"><span data-label="对象"><strong>知识卡</strong></span><span data-label="当前"><span data-status="cards">90 张</span></span><span data-label="备注">其中 53 张有核验日期；37 张缺日期</span></div>
+          <div class="row" role="row"><span data-label="对象"><strong>未关闭风险</strong></span><span data-label="当前"><span data-status="open_risks">10</span></span><span data-label="备注">R1–R10；最后恢复演练：<span data-status="last_restore_drill">未演练</span></span></div>
         </div>
         <p class="source-line">证据：E01 / E03 / E07；细节见 <a href="recovery.html">恢复证据</a>。</p>
       </section>
@@ -101,7 +103,61 @@
         <h2>结构化变更记录</h2>
         <p>来源：<a href="data/changes.md">changes.md</a>。每条固定写日期、类型、标题、为什么、怎么验证、怎么回滚、状态；不是完整命令日志。</p>
         <div class="timeline">
-          <!-- BUILD:CHANGES -->
+                    <div class="timeline-item">
+            <div class="timeline-date">2026-12-04 / 内容</div>
+            <h3>公开数字与联系渠道刷新</h3>
+            <p><strong>为什么：</strong>公开页停留在 P1 基线（186 卡 / 147 active / 36/77 核验），vault 已增长到 199 卡；页脚还挂着未开通的占位邮箱，读者发信会退。<br><strong>验证：</strong>vault <code>STATUS.md</code> 显示 199 卡 / 27 项目 / 160 active / 90 张 active 知识卡 / 53 张有核验日期；构建 <code>STATUS OK</code>、<code>cards=90</code>；桌面/手机/平板无横向溢出；链接与锚点 0 缺失；候选 <code>dist</code> 泄漏扫描 0 命中；页脚与 JSON-LD 只保留 <code>https://github.com/geass96</code>。<br><strong>回滚：</strong>恢复旧 <code>status.json</code> 与页面数字，重新构建并发布上一版 <code>dist/</code>。<br><strong>状态：</strong>已发布；随 G3 v1 于 2026-12-04 上线。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026-12-04 / 发布</div>
+            <h3>P7 最小更新链路上线</h3>
+            <p><strong>为什么：</strong>P6 之前，状态和变更只写在页面里，更新一次要改多处，时间、数量和页面文案很容易漂移。<br><strong>验证：</strong>运行 <code>npm run check</code>；<code>status.json</code> 只含六个 allowlist 字段；<code>changes.md</code> 每条都有四个字段；构建输出 7 页、0 个缺失链接或锚点。<br><strong>回滚：</strong>回退本次提交并重新构建；把上一版 <code>dist/</code> 重新发布，站点回到旧状态。<br><strong>状态：</strong>完成</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026-12-04 / 安全</div>
+            <h3>静态站安全基线</h3>
+            <p><strong>为什么：</strong>公开站不应该引入第三方脚本、运行时依赖或宽泛的权限；安全设置要能复查，不靠口头说明。<br><strong>验证：</strong>构建为 7 页注入 CSP；页面没有第三方脚本；<code>package.json</code> 运行时依赖为 0，<code>package-lock.json</code> 锁定空依赖树；本地对公开源做常见密钥模式扫描（24 个文件，0 命中）。<br><strong>回滚：</strong>revert 本次提交；CSP 由构建生成，回滚后随旧构建恢复。<br><strong>状态：</strong>完成；严格响应头已由静态站代理层补齐，CSP 仍用 meta 兜底；公开仓库由 GitHub 对 public repo 默认启用 secret scanning / push protection，MCP 全仓扫描端点需要 GHAS，不能作为仓库设置证据；本地 24 个源文件常见密钥模式扫描 0 命中。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026-12-04 / 内容</div>
+            <h3>公开状态改为 allowlist</h3>
+            <p><strong>为什么：</strong>公开状态只需要回答“最近一次成功、卡片数、未关闭风险、最后核验”，不需要精确到秒的调度时刻和体积明细。<br><strong>验证：</strong><code>data/status.json</code> 通过 <code>additionalProperties: false</code> 校验；首页和变更页只显示粗粒度日期、卡片数和风险数；<code>last_restore_drill</code> 为 <code>null</code> 时明确显示“未演练”。<br><strong>回滚：</strong>恢复旧状态字段和对应页面文案，重新构建并部署。<br><strong>状态：</strong>完成</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026-12-04 / 部署</div>
+            <h3>独立子域上线</h3>
+            <p><strong>为什么：</strong>P6 之前站点只在本地和构建目录里，目标读者无法直接打开；需要一个独立子域，且不能把源站、数据库或其他站点的会话暴露出去。<br><strong>验证：</strong><code>https://agentreadylab.geis.de5.net/</code>、6 个页面路由、4 个关键资源均返回 200，未知路径返回 404；发布身份文件与构建摘要一致；公网请求经 Cloudflare 代理并启用严格响应头。<br><strong>回滚：</strong>把发布目录切回上一版；本次已用一次真实回滚把 v2 切回 v1，根路径和深链仍为 200。<br><strong>状态：</strong>完成；公开联系邮箱当时仍是占位，邮件路由未开通；2026-12-04 已从公开页移除，改为 GitHub 主页。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026-12-04 / 回滚</div>
+            <h3>发布回滚演练</h3>
+            <p><strong>为什么：</strong>只证明“能发布”不够；要证明上一版目录能重新接回，且回滚后页面和路由不碎。<br><strong>验证：</strong>发布 v2 后执行手动回滚，站点根路径和 <code>/changes/</code> 仍为 200，未知路径仍为 404；v2 发布记录状态为 <code>rolled_back</code>，v1 保持 <code>succeeded</code>。<br><strong>回滚：</strong>重新发布当前版本；产物不变，只切换发布目录。<br><strong>状态：</strong>完成；回滚窗口内短暂切换目录，未观察到缓存或证书错误。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026-12-04 / 修订</div>
+            <h3>修正 secret scanning 表述</h3>
+            <p><strong>为什么：</strong>GitHub 对 public repo 默认启用 secret scanning 和 push protection；原条目把“MCP 全仓扫描端点需要 GHAS”误写成“仓库级未启用”，会让读者误判真实安全状态。<br><strong>验证：</strong>对照 GitHub 公开仓库默认能力说明；本地 24 个源文件常见密钥模式扫描 0 命中；MCP <code>run_secret_scanning</code> 的 GHAS 限制保留为工具限制，不再当作仓库设置结论。<br><strong>回滚：</strong>恢复上一条安全条目的旧措辞；站点内容随上一版构建恢复。<br><strong>状态：</strong>完成；不改变站点功能，只修正公开表述。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026-12 / 密钥边界</div>
+            <h3>值迁入密码管理器，快照排除明文目录</h3>
+            <p><strong>为什么：</strong>明文凭据会跟着快照扩散；备份里不应该出现可直接使用的密钥。<br><strong>验证：</strong>路径扫描 0 命中（10 个敏感路径）；恢复 kit 抽检。<br><strong>回滚：</strong>恢复旧快照（不推荐）；重新执行迁移和路径扫描。<br><strong>状态：</strong>完成；旧凭据未全部轮换。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026-12 / 恢复</div>
+            <h3>第二只增副本 + 90 天对象锁</h3>
+            <p><strong>为什么：</strong>第二副本没有删除保护；误删或脚本错误会直接失去副本。<br><strong>验证：</strong>真实 <code>DeleteObject</code> 返回对象锁策略拒绝，退出 254；1% 读数据校验通过。<br><strong>回滚：</strong>修改锁规则；复核目标快照数与复制状态。<br><strong>状态：</strong>完成；目标落后主库最新 daily。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026-12 / 文档</div>
+            <h3>恢复与密钥说明更新</h3>
+            <p><strong>为什么：</strong>恢复步骤和密钥边界必须能被下一个人按文档执行，而不是靠记忆。<br><strong>验证：</strong>文档抽检 + 审阅。<br><strong>回滚：</strong>回滚文档版本。<br><strong>状态：</strong>完成；doctor 仍有 3 个生成文档过期。</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">2026-12 / 巡检</div>
+            <h3>健康巡检补第二副本检查</h3>
+            <p><strong>为什么：</strong>主备份绿了不代表第二副本还在；巡检要覆盖复制滞后和对象锁。<br><strong>验证：</strong>dry-run 0 告警。<br><strong>回滚：</strong>停 timer。<br><strong>状态：</strong>完成；0 告警不等于告警通道一定送达。</p>
+          </div>
         </div>
         <div class="evidence-box">
           <span class="label">EVIDENCE</span>
