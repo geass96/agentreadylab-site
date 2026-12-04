@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>系统：先分边界，再谈自动化 — Agent-ready Infrastructure Lab</title>
+<link rel="canonical" href="https://agentreadylab.geis.de5.net/system.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent-ready Infrastructure Lab">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="系统：先分边界，再谈自动化 — Agent-ready Infrastructure Lab">
+<meta property="og:description" content="个人 VPS 与 AI 基础设施的系统边界：边缘、核心、证据与控制面；密钥边界、权限矩阵与可复用模式。">
+<meta property="og:url" content="https://agentreadylab.geis.de5.net/system.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent-ready Infrastructure Lab：一个人，也能把备份、知识、密钥做成可检查的系统。">
+<meta name="twitter:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta name="theme-color" content="#F2EEE3">
+<meta name="author" content="Kylin">
+<meta name="description" content="个人 VPS 与 AI 基础设施的系统边界：边缘、核心、证据与控制面；密钥边界、权限矩阵与可复用模式。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>AGENT-READY</strong><span>INFRASTRUCTURE LAB</span></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="system.html" aria-current="page">系统</a>
+      <a href="knowledge.html">知识</a>
+      <a href="recovery.html">恢复</a>
+      <a href="risk.html">风险</a>
+      <a href="changes.html">变更</a>
+      <a class="lang" href="#en" lang="en">EN</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-open="false">
+    <a href="index.html">首页 / Home</a>
+    <a href="system.html">系统 / System</a>
+    <a href="knowledge.html">知识 / Knowledge</a>
+    <a href="recovery.html">恢复 / Recovery</a>
+    <a href="risk.html">风险 / Risk</a>
+    <a href="changes.html">变更 / Changes</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span> ARCHITECT / SYSTEM</p>
+      <h1 id="page-title">先分边界，再谈自动化。</h1>
+      <p class="page-lede">这套系统不是一个“全能面板”。它先把请求、密钥、数据和证据分开，再决定哪些可以交给 Agent，哪些必须留给人。</p>
+      <div class="page-meta">
+        <span>AS OF 2026-12</span>
+        <span>EVIDENCE E01 / E03 / E04 / E07 / E11 / E16</span>
+        <span>PUBLIC-SAFE REWRITE</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <div class="wrap content">
+      <ul class="toc" aria-label="本页目录">
+        <li><a href="#layers">01 / 三层</a></li>
+        <li><a href="#request">02 / 请求路径</a></li>
+        <li><a href="#secret">03 / 密钥边界</a></li>
+        <li><a href="#permissions">04 / 权限矩阵</a></li>
+        <li><a href="#patterns">05 / 可复用模式</a></li>
+        <li><a href="#limits">06 / 约束</a></li>
+      </ul>
+
+      <div class="claim-box">
+        <span class="label">CLAIM</span>
+        <p>边界不是架构图上的装饰线，是出事时“谁还能访问什么、什么还能恢复”的分界线。</p>
+      </div>
+
+      <section class="section" id="layers">
+        <h2>三层：边缘、核心、证据与控制面</h2>
+        <p>把系统拆成三层，不是为了画得整齐，而是为了让每一层有独立的失败方式和证据来源。任何一层单独变绿，都不代表整套系统可恢复。</p>
+        <div class="arch" role="img" aria-label="三层架构：边缘入口、核心服务、证据与控制面">
+          <div class="arch-layer">
+            <span class="k">01 / EDGE</span>
+            <h3>边缘入口</h3>
+            <p>反向代理、受限管理入口、健康探针。只负责把请求送进来，不持有密钥值。</p>
+          </div>
+          <div class="arch-layer">
+            <span class="k">02 / CORE</span>
+            <h3>核心服务</h3>
+            <p>密码管理器、知识库、restic 主仓库与定时器。真实数据和真实动作在这里发生。</p>
+          </div>
+          <div class="arch-layer">
+            <span class="k">03 / EVIDENCE</span>
+            <h3>证据与控制面</h3>
+            <p>状态文件、恢复手册、证据清单、变更记录。它不执行操作，只回答“怎么证明”。</p>
+          </div>
+        </div>
+        <p class="arch-caption">图：三层不是网络分区，而是责任分区。公开页不展示真实主机名、地址或内部路径。</p>
+      </section>
+
+      <section class="section" id="request">
+        <h2>一条请求怎么走</h2>
+        <p>正常请求走最短路径；高风险动作不直接落到核心，而是先经过人工确认和记录。这个差别，比“有没有自动化”更重要。</p>
+        <div class="flow">
+          <div class="flow-step"><span class="n">01</span><div><h3>外部请求到达边缘</h3><p>只开放必要入口；管理面不直接暴露在公网。</p></div></div>
+          <div class="flow-step"><span class="n">02</span><div><h3>反向代理做路由与限制</h3><p>按域名和服务分流；失败时返回明确状态，不把内部错误直接吐给外部。</p></div></div>
+          <div class="flow-step"><span class="n">03</span><div><h3>核心服务处理</h3><p>密码管理器、知识库或备份任务各自有独立状态文件；不共享一把“万能钥匙”。</p></div></div>
+          <div class="flow-step"><span class="n">04</span><div><h3>证据面记录结果</h3><p>状态、告警、恢复抽检和变更记录进入证据层；页面引用的是这里的结果，而不是口头描述。</p></div></div>
+        </div>
+        <div class="evidence-box">
+          <span class="label">EVIDENCE</span>
+          <ul>
+            <li><span class="ev-id">E01 / E03</span> 主备份与第二副本的状态、体积、耗时和校验结果。</li>
+            <li><span class="ev-id">E07</span> 健康巡检高频运行；一次 dry-run 0 条告警。</li>
+            <li><span class="ev-id">E04</span> 真实删除测试被对象锁拒绝；快照仍在。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="secret">
+        <h2>密钥边界：元数据可以给 Agent，值不行</h2>
+        <p>知识卡只存“这个密钥叫什么、属于哪个系统、怎么申请”，不存值。值在密码管理器里；Agent 默认拿到的是引用和申请入口，不是明文。</p>
+        <div class="two-col">
+          <div class="card">
+            <span class="k">METADATA</span>
+            <h3>可以进入知识库</h3>
+            <p>别名、用途、owner、轮换日期、申请路径、恢复说明。它们帮助 Agent 找到“该问谁”，但不泄露凭据。</p>
+          </div>
+          <div class="card">
+            <span class="k">VALUE</span>
+            <h3>只进入密码管理器</h3>
+            <p>密码、凭据、私钥和恢复码留在加密边界内；使用时按最小权限取用，高风险动作仍需人工批准。</p>
+          </div>
+        </div>
+        <div class="kv">
+          <span class="k">路径扫描</span><span class="v">当前快照对 <strong>10 个敏感明文路径 0 命中</strong>；这是路径级扫描，不是全内容审计（<span class="ev-id">E11</span>）。</span>
+          <span class="k">已知例外</span><span class="v">Vaultwarden 环境文件是刻意的加密例外；它位于 restic 仓库与 age kit 的恢复链内，不放在公开目录。</span>
+          <span class="k">信任边界</span><span class="v">对象锁能挡 S3/restic 凭据删除，挡不住 Cloudflare 账号凭据 改锁；<strong>不是独立账号信任域</strong>（<span class="ev-id">E16</span>）。</span>
+        </div>
+        <div class="risk-box">
+          <span class="label">RESIDUAL RISK</span>
+          <ul>
+            <li>没有做内容级 secret scanning；“路径 0 命中”不能写成“快照里绝对没有密钥”。</li>
+            <li>同账号、同 provider 的第二副本，挡误删但不挡账号级操作。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="permissions">
+        <h2>人类与 Agent 的权限矩阵</h2>
+        <p>Agent-readable 不等于 Agent-operable。下面的矩阵只描述公开可说的角色，不展示真实账号、主机或凭据。</p>
+        <div class="table-like" role="table" aria-label="人类与 Agent 权限矩阵">
+          <div class="row head" role="row"><span>角色</span><span>可以做</span><span>不能做 / 需要批准</span></div>
+          <div class="row" role="row"><span data-label="角色"><strong>公开访客</strong></span><span data-label="可以做">阅读公开页、查看脱敏证据</span><span data-label="不能做">访问任何内部服务或原始数据</span></div>
+          <div class="row" role="row"><span data-label="角色"><strong>Agent（只读）</strong></span><span data-label="可以做">读知识卡元数据、检索、引用、生成草稿</span><span data-label="不能做">读取密钥值、直接改生产配置</span></div>
+          <div class="row" role="row"><span data-label="角色"><strong>Agent（受控）</strong></span><span data-label="可以做">提交变更请求、生成恢复检查清单</span><span data-label="不能做">删除快照、改锁、轮换密钥、覆盖生产</span></div>
+          <div class="row" role="row"><span data-label="角色"><strong>人类操作者</strong></span><span data-label="可以做">执行已批准的高风险动作、复核回滚</span><span data-label="不能做">绕过记录和二次确认</span></div>
+          <div class="row" role="row"><span data-label="角色"><strong>系统 owner</strong></span><span data-label="可以做">批准变更、设定风险接受、指定复核日期</span><span data-label="不能做">把未验证项写成已验证</span></div>
+          <div class="row" role="row"><span data-label="角色"><strong>Break-glass 持有人</strong></span><span data-label="可以做">在主路径失效时取用恢复材料</span><span data-label="不能做">日常使用或跳过审计记录</span></div>
+        </div>
+        <p class="source-line">证据：E11 / E16；权限描述为当前公开版本，真实账号与授权记录不进入页面。</p>
+      </section>
+
+      <section class="section" id="patterns">
+        <h2>可复用的四个模式</h2>
+        <div class="three-col">
+          <div class="card"><span class="k">01</span><h3>边界图先于工具清单</h3><p>先说清谁持有值、谁只能读元数据、谁可以批准动作，再选工具。</p></div>
+          <div class="card"><span class="k">02</span><h3>证据等级先于“完成”</h3><p>任务成功、文件级恢复、删除测试、整机 RTO 是四个不同等级，不能混写。</p></div>
+          <div class="card"><span class="k">03</span><h3>状态文件先于仪表盘</h3><p>页面引用机器状态和复核日期；没有状态就不画绿色。</p></div>
+          <div class="card"><span class="k">04</span><h3>人工确认先于自动化</h3><p>高风险动作保留审批、记录和回滚；Agent 只做可回退的部分。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="limits">
+        <h2>不能直接复制的约束</h2>
+        <ul>
+          <li><strong>单人、两台机器：</strong>没有 24/7 on-call，没有多区域，也没有 SLA。</li>
+          <li><strong>同 provider、同账号：</strong>第二副本不是独立信任域；这是恢复链的已知限制。</li>
+          <li><strong>未验证项仍在：</strong>整机 RTO、Agent 评测、结构化变更都还没有完成，不能把本页当“成熟企业架构”。</li>
+          <li><strong>没有合规认证：</strong>不构成 SOC 2 / ISO 27001 或安全审计意见。</li>
+        </ul>
+        <div class="risk-box">
+          <span class="label">RESIDUAL RISK</span>
+          <ul>
+            <li>边界图画得再清楚，也不能消除账号级信任和单人 bus factor。</li>
+            <li>公开版本只展示脱敏结构；真实配置以内部仓库为准。</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="page-nav" aria-label="页面导航">
+        <a href="index.html"><span aria-hidden="true">←</span> 上一页 / 首页</a>
+        <span class="mono muted">02 / 06</span>
+        <a href="knowledge.html">下一页 / 知识 <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="en-summary" id="en" aria-labelledby="en-title">
+    <div class="wrap en-grid">
+      <div>
+        <p class="mono muted" style="margin-bottom:6px">ENGLISH SUMMARY</p>
+        <h2 id="en-title">Separate the boundaries before automating anything.</h2>
+      </div>
+      <div class="en-copy" lang="en">
+        <p>This is a three-layer system: an edge entry, a core service layer, and an evidence/control plane. The edge routes requests; the core holds the password manager, knowledge base, and restic repositories; the evidence plane holds status files, recovery notes, and change records.</p>
+        <p>Metadata can go to an agent; secret values cannot. Knowledge cards store aliases and ownership, while values stay in the password manager. A path scan found 0 hits across 10 sensitive plaintext paths, but that is not a full content audit.</p>
+        <p>The second copy is protected by a 90-day object lock, but it lives in the same cloud account. The lock stops S3/restic credential deletion; it does not stop an account credential from changing the lock.</p>
+        <p><a href="recovery.html">See recovery evidence</a> · <a href="risk.html">See residual risks</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>AGENT-READY INFRASTRUCTURE LAB</strong>
+        <p>一个个人 lab：把密钥、知识、备份与恢复做成可检查、可交接的系统。不是企业架构，也不是服务售卖页。</p>
+      </div>
+      <div class="footer-col">
+        <span class="k">METHOD</span>
+        <a href="product.html">2 个 wedge + Scorecard v0</a>
+        <a href="recovery.html">恢复证据</a>
+        <a href="risk.html">残余风险</a>
+      </div>
+      <div class="footer-col">
+        <span class="k">COLOPHON</span>
+        <p>Personal project, not employer.<br>No client data. No real credentials.</p>
+        <p style="margin-top:10px">Last verified 2026-12-04<br>Static MVP / 7 pages</p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 / KYLIN</span>
+      <span>BUILT WITH EVIDENCE, NOT ADJECTIVES.</span>
+      <span>CONTACT / <a href="mailto:hello@agentreadylab.geis.de5.net">hello@agentreadylab.geis.de5.net</a></span>
+      <span>BUILT BY KYLIN · ZH / EN</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

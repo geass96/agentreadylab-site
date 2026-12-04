@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>风险：把残余风险写清楚，比全绿更可信 — Agent-ready Infrastructure Lab</title>
+<link rel="canonical" href="https://agentreadylab.geis.de5.net/risk.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent-ready Infrastructure Lab">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="风险：把残余风险写清楚，比全绿更可信 — Agent-ready Infrastructure Lab">
+<meta property="og:description" content="个人 VPS 与 AI 基础设施的风险登记册：R1–R10、控制、证据、残余风险、复核日期与人工确认点。">
+<meta property="og:url" content="https://agentreadylab.geis.de5.net/risk.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent-ready Infrastructure Lab：一个人，也能把备份、知识、密钥做成可检查的系统。">
+<meta name="twitter:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta name="theme-color" content="#F2EEE3">
+<meta name="author" content="Kylin">
+<meta name="description" content="个人 VPS 与 AI 基础设施的风险登记册：R1–R10、控制、证据、残余风险、复核日期与人工确认点。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>AGENT-READY</strong><span>INFRASTRUCTURE LAB</span></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="system.html">系统</a>
+      <a href="knowledge.html">知识</a>
+      <a href="recovery.html">恢复</a>
+      <a href="risk.html" aria-current="page">风险</a>
+      <a href="changes.html">变更</a>
+      <a class="lang" href="index.html#en" lang="en">EN</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-open="false">
+    <a href="index.html">首页 / Home</a>
+    <a href="system.html">系统 / System</a>
+    <a href="knowledge.html">知识 / Knowledge</a>
+    <a href="recovery.html">恢复 / Recovery</a>
+    <a href="risk.html">风险 / Risk</a>
+    <a href="changes.html">变更 / Changes</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span> ARCHITECT / RISK</p>
+      <h1 id="page-title">把残余风险写清楚，比全绿更可信。</h1>
+      <p class="page-lede">这不是“风险为零”，是“知道哪里会坏、坏了怎么办、哪些还没验证”。可能性与影响是主观判断，标为 v0 / hypothesis。</p>
+      <div class="page-meta">
+        <span>AS OF 2026-12-04</span>
+        <span>REGISTER R1–R10</span>
+        <span>REVIEW EVERY 90 DAYS</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <div class="wrap content">
+      <ul class="toc" aria-label="本页目录">
+        <li><a href="#matrix">01 / 矩阵</a></li>
+        <li><a href="#register">02 / 登记册</a></li>
+        <li><a href="#knowledge-risk">03 / 知识风险</a></li>
+        <li><a href="#infra-risk">04 / 基础设施风险</a></li>
+        <li><a href="#approval">05 / 人工确认</a></li>
+        <li><a href="#expiry">06 / 本页也会过期</a></li>
+      </ul>
+
+      <div class="claim-box">
+        <span class="label">CLAIM</span>
+        <p>风险登记册不是“工具清单”。每条风险要有控制、证据、残余风险、复核日期和 owner；没有这些，只是一个担心。</p>
+      </div>
+
+      <section class="section" id="matrix">
+        <h2>一张矩阵：先看影响，再看可能性</h2>
+        <p>颜色不是唯一编码；每个点都有 R 编号。矩阵用于排优先级，不用于计算“安全分数”。横轴是可能性，纵轴是影响。</p>
+        <div class="matrix" role="img" aria-label="风险矩阵：高影响高风险 R9；高影响中可能性 R1 R2 R4；中影响高可能性 R5 R6 R7 R8 R3；低影响中可能性 R10">
+          <div class="matrix-axis" aria-hidden="true"></div>
+          <div class="matrix-axis">可能性 高</div>
+          <div class="matrix-axis">可能性 中 / 低</div>
+          <div class="matrix-axis">影响 高</div>
+          <div class="matrix-cell"><span class="cell-k">HIGH / HIGH</span><span class="matrix-dot high">R9 bus factor</span></div>
+          <div class="matrix-cell"><span class="cell-k">HIGH / MID</span><span class="matrix-dot high">R1 RTO</span><span class="matrix-dot high">R2 第二副本</span><span class="matrix-dot high">R4 旧凭据</span></div>
+          <div class="matrix-axis">影响 中 / 低</div>
+          <div class="matrix-cell"><span class="cell-k">MID / HIGH</span><span class="matrix-dot mid">R5 核验覆盖</span><span class="matrix-dot mid">R6 doctor</span><span class="matrix-dot mid">R7 变更</span><span class="matrix-dot mid">R8 Agent 越权</span><span class="matrix-dot low">R3 覆盖缺口</span></div>
+          <div class="matrix-cell"><span class="cell-k">LOW / MID</span><span class="matrix-dot low">R10 公开页泄漏</span></div>
+        </div>
+        <p class="source-line">可能性 / 影响为 v0 / hypothesis，不是统计概率；R3 实际更接近中/中，放在中影响格便于一起看。</p>
+      </section>
+
+      <section class="section" id="register">
+        <h2>风险登记册 R1–R10</h2>
+        <p>先列高风险项；所有条目都有证据 ID 和复核日期。没有验证的项目不删，只降级为“待复核”。</p>
+        <div class="risk-list">
+          <div class="risk-card">
+            <div class="top"><span class="id">R1</span><span class="badge high">高影响 / 中可能</span></div>
+            <h3>整机裸机 RTO 未验证</h3>
+            <p><strong>控制：</strong>文件级抽检 + 恢复手册；<strong>残余：</strong>真故障时人工步骤可能超时。</p>
+            <p class="source-line"><span class="ev-id">E06</span> · 复核 2027-03-04</p>
+          </div>
+          <div class="risk-card">
+            <div class="top"><span class="id">R2</span><span class="badge high">高影响 / 中可能</span></div>
+            <h3>第二副本落后 / 同账号</h3>
+            <p><strong>控制：</strong>周复制 + 90 天锁 + 删除测试；<strong>残余：</strong>账号凭据 可改锁，不是独立信任域。</p>
+            <p class="source-line"><span class="ev-id">E03 / E16</span> · 2026-12-06 复制后</p>
+          </div>
+          <div class="risk-card">
+            <div class="top"><span class="id">R3</span><span class="badge warn">中影响 / 中可能</span></div>
+            <h3>覆盖缺口：恢复 kit 工作目录</h3>
+            <p><strong>控制：</strong>coverage 检查 + 已知缺口记录；<strong>残余：</strong>恢复 kit 工作目录可能缺。</p>
+            <p class="source-line"><span class="ev-id">E12</span> · 复核 2027-03-04</p>
+          </div>
+          <div class="risk-card">
+            <div class="top"><span class="id">R4</span><span class="badge high">高影响 / 中可能</span></div>
+            <h3>旧凭据 未轮换</h3>
+            <p><strong>控制：</strong>记录豁免 + 减少副本；<strong>残余：</strong>旧凭据 仍有效，轮换未完成。</p>
+            <p class="source-line"><span class="ev-id">E16</span> · 复核 2027-03-04</p>
+          </div>
+          <div class="risk-card">
+            <div class="top"><span class="id">R5</span><span class="badge warn">中影响 / 高可能</span></div>
+            <h3>知识核验覆盖不足</h3>
+            <p><strong>控制：</strong>90 天阈值 + owner；<strong>残余：</strong>41 张知识卡缺 verified。</p>
+            <p class="source-line"><span class="ev-id">E09</span> · 每月复核</p>
+          </div>
+          <div class="risk-card">
+            <div class="top"><span class="id">R6</span><span class="badge warn">中影响 / 高可能</span></div>
+            <h3>doctor 生成文档过期</h3>
+            <p><strong>控制：</strong>lint / audit / doctor 分工；<strong>残余：</strong>入口可能指向旧状态。</p>
+            <p class="source-line"><span class="ev-id">E10</span> · 每次同步后</p>
+          </div>
+          <div class="risk-card">
+            <div class="top"><span class="id">R7</span><span class="badge warn">中影响 / 高可能</span></div>
+            <h3>变更不可追溯</h3>
+            <p><strong>控制：</strong>changelog + 提交记录；<strong>残余：</strong>没有原因/验证/回滚四字段。</p>
+            <p class="source-line"><span class="ev-id">E13</span> · 每季度复核</p>
+          </div>
+          <div class="risk-card">
+            <div class="top"><span class="id">R8</span><span class="badge warn">中影响 / 高可能</span></div>
+            <h3>Agent 注入 / 越权未测</h3>
+            <p><strong>控制：</strong>人工审批 + 10 题评测设计；<strong>残余：</strong>未执行，无准确率。</p>
+            <p class="source-line"><span class="ev-id">E15</span> · P5/P6 复核</p>
+          </div>
+          <div class="risk-card">
+            <div class="top"><span class="id">R9</span><span class="badge high">高影响 / 高可能</span></div>
+            <h3>单人 bus factor</h3>
+            <p><strong>控制：</strong>文档、恢复手册、break-glass；<strong>残余：</strong>关键步骤仍在个人脑中。</p>
+            <p class="source-line"><span class="ev-id">E05 / E06</span> · 每季度复核</p>
+          </div>
+          <div class="risk-card">
+            <div class="top"><span class="id">R10</span><span class="badge warn">低影响 / 中可能</span></div>
+            <h3>公开页泄漏</h3>
+            <p><strong>控制：</strong>脱敏、证据等级、发布扫描；<strong>残余：</strong>文案可能带入标识。</p>
+            <p class="source-line">P1/P2 边界 · 每次发布</p>
+          </div>
+        </div>
+        <p class="source-line">“可能性/影响”是主观判断，不是统计概率；页面标注 v0 / hypothesis。</p>
+      </section>
+
+      <section class="section" id="knowledge-risk">
+        <h2>知识风险：不是“文档不够”，是“地图会过期”</h2>
+        <div class="two-col">
+          <div class="card"><span class="k">COVERAGE</span><h3>36/77</h3><p>有核验日期；41 张缺失。缺失不等于过期，但会让 Agent 不知道哪张卡还能用。</p></div>
+          <div class="card"><span class="k">ENTRYPOINT</span><h3>3 个生成文档过期</h3><p>doctor 报 INDEX / STATUS / AGENT-BRIEF stale；入口可能指向旧状态。</p></div>
+          <div class="card"><span class="k">PERMISSION</span><h3>元数据 / 值分离</h3><p>Agent 取用仍需授权；没有把“能读卡”当成“能用密钥”。</p></div>
+          <div class="card"><span class="k">WRITEBACK</span><h3>靠人回写</h3><p>任务结束不更新，下一次又从零开始；这是流程风险，不是工具风险。</p></div>
+        </div>
+      </section>
+
+      <section class="section" id="infra-risk">
+        <h2>基础设施风险：恢复、密钥、变更、运维</h2>
+        <ul>
+          <li><strong>恢复：</strong>整机 RTO 未演练；覆盖缺口；第二副本滞后。</li>
+          <li><strong>密钥：</strong>同账号、旧凭据、Vaultwarden 环境文件例外。</li>
+          <li><strong>变更：</strong>没有结构化回滚记录；高风险动作靠人工确认。</li>
+          <li><strong>运维：</strong>单人、无 24/7、无多区域；bus factor 高。</li>
+        </ul>
+        <div class="risk-box">
+          <span class="label">RESIDUAL RISK</span>
+          <ul>
+            <li>风险登记册可能过期；每 90 天必须复核，否则降级为“待复核”。</li>
+            <li>没有合规认证；不是 SOC 2 / ISO 27001。</li>
+            <li>公开页本身有泄漏风险；发布前必须做标识扫描。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="approval">
+        <h2>高风险动作：谁批准、记在哪、怎么退</h2>
+        <p>Agent 可以准备检查清单，但不能自己完成这些动作。审批不是形式；没有回滚方案就不执行。</p>
+        <div class="table-like" role="table" aria-label="高风险动作与人工确认">
+          <div class="row head" role="row"><span>动作</span><span>谁批准 / 记在哪</span><span>回滚 / 复核</span></div>
+          <div class="row" role="row"><span data-label="动作"><strong>删除快照</strong></span><span data-label="谁批准">系统 owner + 安全/运维；变更记录/工单</span><span data-label="回滚">锁状态、目标快照数</span></div>
+          <div class="row" role="row"><span data-label="动作"><strong>改锁规则</strong></span><span data-label="谁批准">系统 owner + 安全；变更记录</span><span data-label="回滚">旧规则、删除测试</span></div>
+          <div class="row" role="row"><span data-label="动作"><strong>轮换密钥</strong></span><span data-label="谁批准">系统 owner；密钥轮换记录</span><span data-label="回滚">旧密钥失效时间</span></div>
+          <div class="row" role="row"><span data-label="动作"><strong>覆盖生产恢复</strong></span><span data-label="谁批准">系统 owner + 业务 owner；恢复记录</span><span data-label="回滚">快照、回滚步骤</span></div>
+          <div class="row" role="row"><span data-label="动作"><strong>对外发布</strong></span><span data-label="谁批准">本人 + 审阅人；发布记录</span><span data-label="回滚">下线/更正</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="expiry">
+        <h2>风险页自己的风险</h2>
+        <p>这份登记册不是实时系统。最后核验日期是 2026-12-04；90 天未复核的条目降级为“待复核”，不删除。页面不能把“未验证”写成“待优化”。</p>
+        <div class="callout">
+          <span class="label">PAGE EXPIRY</span>
+          <p>下一次全量复核：2027-03-04。若届时整机 RTO 仍未演练，R1 继续保持高影响，不因“页面已更新”而降级。</p>
+        </div>
+      </section>
+
+      <nav class="page-nav" aria-label="页面导航">
+        <a href="recovery.html"><span aria-hidden="true">←</span> 上一页 / 恢复</a>
+        <span class="mono muted">05 / 06</span>
+        <a href="changes.html">下一页 / 变更 <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>AGENT-READY INFRASTRUCTURE LAB</strong>
+        <p>一个个人 lab：把密钥、知识、备份与恢复做成可检查、可交接的系统。不是企业架构，也不是服务售卖页。</p>
+      </div>
+      <div class="footer-col">
+        <span class="k">METHOD</span>
+        <a href="product.html">2 个 wedge + Scorecard v0</a>
+        <a href="recovery.html">恢复证据</a>
+        <a href="risk.html">残余风险</a>
+      </div>
+      <div class="footer-col">
+        <span class="k">COLOPHON</span>
+        <p>Personal project, not employer.<br>No client data. No real credentials.</p>
+        <p style="margin-top:10px">Last verified 2026-12-04<br>Static MVP / 7 pages</p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 / KYLIN</span>
+      <span>BUILT WITH EVIDENCE, NOT ADJECTIVES.</span>
+      <span>CONTACT / <a href="mailto:hello@agentreadylab.geis.de5.net">hello@agentreadylab.geis.de5.net</a></span>
+      <span>BUILT BY KYLIN · ZH / EN</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

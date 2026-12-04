@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>变更：说不清怎么回滚，就不是变更，是下注 — Agent-ready Infrastructure Lab</title>
+<link rel="canonical" href="https://agentreadylab.geis.de5.net/changes.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent-ready Infrastructure Lab">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="变更：说不清怎么回滚，就不是变更，是下注 — Agent-ready Infrastructure Lab">
+<meta property="og:description" content="VPS 与 AI 基础设施的材料变更：原因、动作、验证、回滚、复核日期；以及尚未结构化的部分。">
+<meta property="og:url" content="https://agentreadylab.geis.de5.net/changes.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent-ready Infrastructure Lab：一个人，也能把备份、知识、密钥做成可检查的系统。">
+<meta name="twitter:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta name="theme-color" content="#F2EEE3">
+<meta name="author" content="Kylin">
+<meta name="description" content="VPS 与 AI 基础设施的材料变更：原因、动作、验证、回滚、复核日期；以及尚未结构化的部分。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>AGENT-READY</strong><span>INFRASTRUCTURE LAB</span></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="system.html">系统</a>
+      <a href="knowledge.html">知识</a>
+      <a href="recovery.html">恢复</a>
+      <a href="risk.html">风险</a>
+      <a href="changes.html" aria-current="page">变更</a>
+      <a class="lang" href="index.html#en" lang="en">EN</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-open="false">
+    <a href="index.html">首页 / Home</a>
+    <a href="system.html">系统 / System</a>
+    <a href="knowledge.html">知识 / Knowledge</a>
+    <a href="recovery.html">恢复 / Recovery</a>
+    <a href="risk.html">风险 / Risk</a>
+    <a href="changes.html">变更 / Changes</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span> OPERATOR / CHANGES</p>
+      <h1 id="page-title">说不清怎么回滚，就不是变更，是下注。</h1>
+      <p class="page-lede">这里记录的不是“我跑过什么命令”，而是“为什么改、怎么验证、坏了怎么退”。时间线只放材料变更，不放每条命令。</p>
+      <div class="page-meta">
+        <span>AS OF 2026-12-04</span>
+        <span>EVIDENCE E02 / E03 / E04 / E13</span>
+        <span>STRUCTURED RATE: NOT ESTABLISHED</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <div class="wrap content">
+      <ul class="toc" aria-label="本页目录">
+        <li><a href="#now">01 / 当前状态</a></li>
+        <li><a href="#timeline">02 / 材料变更</a></li>
+        <li><a href="#card">03 / 变更卡</a></li>
+        <li><a href="#history">04 / 当前 vs 历史</a></li>
+        <li><a href="#unstructured">05 / 未结构化</a></li>
+      </ul>
+
+      <div class="claim-box">
+        <span class="label">CLAIM</span>
+        <p>一个变更只有写清原因、验证、回滚和复核日期，才配叫“变更”；否则只是把系统推到一个新状态，然后祈祷。</p>
+      </div>
+
+      <section class="section" id="now">
+        <h2>当前状态：先看现在，再看历史</h2>
+        <p>页面只显示截至 <span data-status="last_verified"></span> 的粗粒度状态；精确调度时刻、快照 ID 和内部路径不公开。当前状态以 <a href="data/status.json">status.json</a> 与最近核验为准，不以旧 README 段落为准。</p>
+        <div class="table-like" role="table" aria-label="当前状态">
+          <div class="row head" role="row"><span>对象</span><span>当前</span><span>备注</span></div>
+          <div class="row" role="row"><span data-label="对象"><strong>主备份</strong></span><span data-label="当前"><span data-status="last_backup"></span></span><span data-label="备注">最后成功月；精确时刻和体积见恢复证据</span></div>
+          <div class="row" role="row"><span data-label="对象"><strong>第二副本</strong></span><span data-label="当前"><span data-status="last_incremental_copy"></span></span><span data-label="备注">最后复制月；目标落后主库最新 daily</span></div>
+          <div class="row" role="row"><span data-label="对象"><strong>知识卡</strong></span><span data-label="当前"><span data-status="cards"></span></span><span data-label="备注">其中 36 张有核验日期；41 张缺日期</span></div>
+          <div class="row" role="row"><span data-label="对象"><strong>未关闭风险</strong></span><span data-label="当前"><span data-status="open_risks"></span></span><span data-label="备注">R1–R10；最后恢复演练：<span data-status="last_restore_drill"></span></span></div>
+        </div>
+        <p class="source-line">证据：E01 / E03 / E07；细节见 <a href="recovery.html">恢复证据</a>。</p>
+      </section>
+
+      <section class="section" id="timeline">
+        <h2>结构化变更记录</h2>
+        <p>来源：<a href="data/changes.md">changes.md</a>。每条固定写日期、类型、标题、为什么、怎么验证、怎么回滚、状态；不是完整命令日志。</p>
+        <div class="timeline">
+          <!-- BUILD:CHANGES -->
+        </div>
+        <div class="evidence-box">
+          <span class="label">EVIDENCE</span>
+          <ul>
+            <li><span class="ev-id">E02 / E03</span> 主仓库 4 个快照（3 主 VPS + 1 边缘机）；第二副本 1 份。</li>
+            <li><span class="ev-id">E04</span> 真实删除测试被对象锁拒绝；快照仍在。</li>
+            <li><span class="ev-id">E13</span> 变更日志 142 个章节，VPS 相关 4 个；关键词计数不是可追溯率。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="card">
+        <h2>一张变更卡：五件事，缺一不可</h2>
+        <p>每张卡固定写：原因、动作、验证、回滚、复核日期 / owner。下面用“第二副本 + 对象锁”做脱敏示例。</p>
+        <div class="card">
+          <span class="k">CHANGE CARD / EXAMPLE</span>
+          <h3>第二只增副本 + 90 天对象锁</h3>
+          <div class="kv">
+            <span class="k">原因</span><span class="v">第二副本没有删除保护；误删或脚本错误会直接失去副本。</span>
+            <span class="k">动作</span><span class="v">增加独立只增仓库与 90 天对象锁；保留 locks 可删。</span>
+            <span class="k">验证</span><span class="v">真实 <code>DeleteObject</code> 返回 <code>对象锁策略拒绝</code>，退出 254；快照仍在。</span>
+            <span class="k">回滚</span><span class="v">修改锁规则；复核目标快照数与复制状态。</span>
+            <span class="k">残余</span><span class="v">同账号凭据 仍可改锁；不是独立信任域；目标落后主库最新 daily。</span>
+            <span class="k">复核</span><span class="v">2026-12-06 复制后；owner：系统 owner。</span>
+          </div>
+        </div>
+        <p class="note">注意：验证不是“任务成功”，而是“目标状态下，该被拒绝的动作真的被拒绝”。</p>
+      </section>
+
+      <section class="section" id="history">
+        <h2>当前 vs 历史：旧数字不是当前能力</h2>
+        <div class="two-col">
+          <div class="card"><span class="k">CURRENT</span><h3>截至 2026-12-04</h3><p>主仓库 4 个快照；第二副本 1 份；主备份最近成功、校验通过。只把这个当当前状态。</p></div>
+          <div class="card"><span class="k">HISTORY</span><h3>旧 README 的 6 / 11 / 3 份</h3><p>它们对应不同日期，不是今天的快照数；保留为历史，不直接引用为当前能力。</p></div>
+        </div>
+        <p>变更页会保留旧记录，但会明确标日期。历史记录的作用是解释“为什么变成现在这样”，不是证明“现在仍然这样”。</p>
+      </section>
+
+      <section class="section" id="unstructured">
+        <h2>未结构化的部分：先承认，再补</h2>
+        <ul>
+          <li>142 个章节里，VPS 相关只有 4 个标题；很多变更混在项目日志里。</li>
+          <li>没有统一“原因 / 验证 / 回滚”字段；关键词出现次数不能当可追溯率。</li>
+          <li>不是每个变更都有回滚测试；高风险动作靠人工确认，不是自动工作流。</li>
+          <li>变更页可能落后真实系统；显示最后核验日期，不假装实时。</li>
+        </ul>
+        <div class="risk-box">
+          <span class="label">RESIDUAL RISK</span>
+          <ul>
+            <li>当前没有“结构化变更率”；E13 只说明日志规模和未结构化程度。</li>
+            <li>旧变更格式不统一，不能写“变更 100% 可追溯”。</li>
+          </ul>
+        </div>
+        <p>下一步：已建立结构化 <code>data/changes.md</code>；连续 3 次手动更新后，再评估 CI。高风险变更必须带回滚检查和复核日期。</p>
+      </section>
+
+      <nav class="page-nav" aria-label="页面导航">
+        <a href="risk.html"><span aria-hidden="true">←</span> 上一页 / 风险</a>
+        <span class="mono muted">06 / 06</span>
+        <a href="product.html">产品附录 / 方法 <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>AGENT-READY INFRASTRUCTURE LAB</strong>
+        <p>一个个人 lab：把密钥、知识、备份与恢复做成可检查、可交接的系统。不是企业架构，也不是服务售卖页。</p>
+      </div>
+      <div class="footer-col">
+        <span class="k">METHOD</span>
+        <a href="product.html">2 个 wedge + Scorecard v0</a>
+        <a href="recovery.html">恢复证据</a>
+        <a href="risk.html">残余风险</a>
+      </div>
+      <div class="footer-col">
+        <span class="k">COLOPHON</span>
+        <p>Personal project, not employer.<br>No client data. No real credentials.</p>
+        <p style="margin-top:10px">Last verified 2026-12-04<br>Static MVP / 7 pages</p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 / KYLIN</span>
+      <span>BUILT WITH EVIDENCE, NOT ADJECTIVES.</span>
+      <span>CONTACT / <a href="mailto:hello@agentreadylab.geis.de5.net">hello@agentreadylab.geis.de5.net</a></span>
+      <span>BUILT BY KYLIN · ZH / EN</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

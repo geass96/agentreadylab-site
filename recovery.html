@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>恢复：备份任务绿了，不等于能回来 — Agent-ready Infrastructure Lab</title>
+<link rel="canonical" href="https://agentreadylab.geis.de5.net/recovery.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent-ready Infrastructure Lab">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="恢复：备份任务绿了，不等于能回来 — Agent-ready Infrastructure Lab">
+<meta property="og:description" content="恢复证据链：主备份、第二只增副本、对象锁、真实删除测试、文件级恢复抽检，以及未验证的整机 RTO。">
+<meta property="og:url" content="https://agentreadylab.geis.de5.net/recovery.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent-ready Infrastructure Lab：一个人，也能把备份、知识、密钥做成可检查的系统。">
+<meta name="twitter:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta name="theme-color" content="#F2EEE3">
+<meta name="author" content="Kylin">
+<meta name="description" content="恢复证据链：主备份、第二只增副本、对象锁、真实删除测试、文件级恢复抽检，以及未验证的整机 RTO。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>AGENT-READY</strong><span>INFRASTRUCTURE LAB</span></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="system.html">系统</a>
+      <a href="knowledge.html">知识</a>
+      <a href="recovery.html" aria-current="page">恢复</a>
+      <a href="risk.html">风险</a>
+      <a href="changes.html">变更</a>
+      <a class="lang" href="#en" lang="en">EN</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-open="false">
+    <a href="index.html">首页 / Home</a>
+    <a href="system.html">系统 / System</a>
+    <a href="knowledge.html">知识 / Knowledge</a>
+    <a href="recovery.html">恢复 / Recovery</a>
+    <a href="risk.html">风险 / Risk</a>
+    <a href="changes.html">变更 / Changes</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span> ARCHITECT / RECOVERY</p>
+      <h1 id="page-title">备份任务绿了，不等于能回来。</h1>
+      <p class="page-lede">任务成功只是 L1。能读回数据、能挡住误删、能在干净机器上恢复服务，是四件不同的事。这一页把证据和缺口放在一起。</p>
+      <div class="page-meta">
+        <span>AS OF 2026-12</span>
+        <span>EVIDENCE E01 / E03 / E04 / E05 / E06 / E12 / E16</span>
+        <span>L4 = NOT TESTED</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <div class="wrap content">
+      <ul class="toc" aria-label="本页目录">
+        <li><a href="#ladder">01 / 证据阶梯</a></li>
+        <li><a href="#chain">02 / 恢复链</a></li>
+        <li><a href="#delete">03 / 删除测试</a></li>
+        <li><a href="#failures">04 / 失败矩阵</a></li>
+        <li><a href="#drill">05 / 演练清单</a></li>
+      </ul>
+
+      <div class="claim-box">
+        <span class="label">CLAIM</span>
+        <p>“备份成功”只证明任务跑完了；真正的恢复证据，必须证明数据能读回、服务能起来、时间可接受。</p>
+      </div>
+
+      <section class="section" id="ladder">
+        <h2>L1–L4：四种证据，不要混成一种</h2>
+        <p>下面的阶梯从“任务状态”走到“整机恢复”。越往下，成本越高，也越接近真实故障；当前只走到 L3 的一条分支。</p>
+        <div class="flow">
+          <div class="flow-step"><span class="n">L1</span><div><h3>任务成功 / 校验通过</h3><p>主备份最近一次成功，<code>checkOk=true</code>，118 秒，约 2.72 GB。它是必要条件，不是恢复证明。</p></div></div>
+          <div class="flow-step"><span class="n">L2</span><div><h3>文件级恢复抽检</h3><p>从第二副本恢复过主机名文件与恢复说明，抽检通过；目标 1% 读数据校验通过。证明“能读回一部分”，不证明服务能起来。</p></div></div>
+          <div class="flow-step"><span class="n">L3</span><div><h3>删除保护 / 对象锁</h3><p>对第二副本发起真实删除，返回 <code>对象锁策略拒绝</code>，退出 254；快照仍在。证明“误删/误操作被挡”，不证明账号级攻击被挡。</p></div></div>
+          <div class="flow-step"><span class="n">L4</span><div><h3>干净机器整机恢复 + RTO</h3><p>还没有做。没有在干净 VPS 上从零恢复服务，也没有“从开始到服务可用”的 RTO 数字；这是当前最大的恢复缺口。</p></div></div>
+        </div>
+        <div class="risk-box">
+          <span class="label">READ THE LEVELS CORRECTLY</span>
+          <ul>
+            <li>L1、L2、L3 不能相加成 L4；文件级抽检不能替代整机恢复。</li>
+            <li>L3 的删除测试是 2026-12-03 的记录，本轮未重跑，证据等级 B。</li>
+            <li>L4 未验证，不允许写“整机恢复已验证”或“RTO 已达标”。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="chain">
+        <h2>恢复链：主仓库 → 第二副本 → 加密 kit → 新机器</h2>
+        <p>恢复不是“打开一个仓库”。它是一条链：知道从哪取、用什么解密、在哪台机器上重建、怎么验证服务。任何一环缺失，前面的备份都只是文件。</p>
+        <div class="arch arch-four" role="img" aria-label="恢复链：主仓库、第二只增副本、加密恢复 kit、新机器">
+          <div class="arch-layer"><span class="k">01 / PRIMARY</span><h3>主仓库</h3><p>日常备份与保留策略；最近一次成功、校验通过。它是最常用的恢复源。</p></div>
+          <div class="arch-layer"><span class="k">02 / SECOND COPY</span><h3>第二只增副本</h3><p>独立仓库、90 天对象锁；当前 1 份，约 2.47 GB；目标落后主库最新 daily。</p></div>
+          <div class="arch-layer"><span class="k">03 / KIT</span><h3>加密恢复 kit</h3><p>恢复所需的密钥材料和步骤说明；与备份仓库分离，但仍在同一运营边界内。</p></div>
+          <div class="arch-layer"><span class="k">04 / NEW HOST</span><h3>新机器</h3><p>干净 VPS 上重建服务、恢复数据、验证登录与知识库；这一层尚未完整演练。</p></div>
+        </div>
+        <p class="arch-caption">图：恢复链不是备份拓扑；它描述“从故障到服务可用”的实际路径。公开页不展示地址、存储桶名或快照 ID。</p>
+        <div class="evidence-box">
+          <span class="label">EVIDENCE</span>
+          <ul>
+            <li><span class="ev-id">E01</span> 主备份成功、118 秒、约 2.72 GB、<code>checkOk=true</code>。</li>
+            <li><span class="ev-id">E03</span> 第二副本 1 份、约 2.47 GB、复制 27 秒；目标落后主库最新 daily。</li>
+            <li><span class="ev-id">E05</span> 文件级恢复抽检通过；目标 1% 读数据校验通过；本轮未重跑。</li>
+            <li><span class="ev-id">E06</span> 整机裸机 RTO 未演练；没有 RTO 数字。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="delete">
+        <h2>删除测试：锁挡的是误删，不是账号级操作</h2>
+        <p>第二副本配置了 90 天对象锁，并对目标快照发起过一次真实 <code>DeleteObject</code>。请求被拒绝，快照仍在。这是“删除保护有效”的证据，但不是“绝对删不掉”。</p>
+        <div class="kv">
+          <span class="k">测试结果</span><span class="v">返回 <strong>对象锁策略拒绝</strong>，退出 254；之后目标快照数仍为 1。</span>
+          <span class="k">证据等级</span><span class="v">B / 仓库记录；2026-12-03，本轮未重跑。</span>
+          <span class="k">它挡什么</span><span class="v">挡 S3/restic 凭据发起的删除，降低误删和脚本错误的风险。</span>
+          <span class="k">它不挡什么</span><span class="v">不挡持有 <strong>Cloudflare 账号凭据</strong> 的人改锁规则；同一账号、同一套凭据，<strong>不是独立信任域</strong>（E16）。</span>
+        </div>
+        <div class="risk-box">
+          <span class="label">RESIDUAL RISK</span>
+          <ul>
+            <li>锁有保留期；到期后的行为需要复核，不能假设永久锁定。</li>
+            <li>只测了一个对象；“一个对象被拒”不等于“所有路径都不可删”。</li>
+            <li>第二副本落后主库最新 daily；它不是实时镜像。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="failures">
+        <h2>四种故障：还剩什么、缺什么、怎么手动回来</h2>
+        <p>恢复页不应该只写“成功路径”。下面四种状态分别回答：还剩什么、缺什么、人工步骤是什么；证据标成 <strong>VERIFIED</strong> 或 <strong>ASSUMED</strong>。</p>
+        <div class="fail-switcher" data-fail-switcher>
+          <div class="fail-tabs" role="tablist" aria-label="故障模式">
+            <button class="fail-tab is-active" type="button" id="fail-tab-normal" role="tab" aria-selected="true" aria-controls="fail-panel-normal" tabindex="0">正常 / Baseline</button>
+            <button class="fail-tab" type="button" id="fail-tab-main" role="tab" aria-selected="false" aria-controls="fail-panel-main" tabindex="-1">主 VPS 挂 / Main down</button>
+            <button class="fail-tab" type="button" id="fail-tab-both" role="tab" aria-selected="false" aria-controls="fail-panel-both" tabindex="-1">双机挂 / Both down</button>
+            <button class="fail-tab" type="button" id="fail-tab-credential" role="tab" aria-selected="false" aria-controls="fail-panel-credential" tabindex="-1">凭据泄漏 / Credential leak</button>
+          </div>
+          <div class="fail-panels">
+            <section class="fail-panel is-active" id="fail-panel-normal" role="tabpanel" aria-labelledby="fail-tab-normal" tabindex="0">
+              <div class="fail-head"><span class="status-badge verified">BASELINE</span><h3>正常：主路径在跑，缺口仍在清单里</h3></div>
+              <div class="fail-grid">
+                <div class="fail-block"><span class="k">还剩什么</span><p>主备份与第二副本都有状态；健康巡检高频运行；知识库入口可读。</p></div>
+                <div class="fail-block"><span class="k">缺什么</span><p>整机 RTO 未演练；第二副本落后主库最新 daily；告警送达没有独立验证。</p></div>
+                <div class="fail-block"><span class="k">人工步骤</span><p>看状态与复核日期；抽查恢复材料是否可读；不因为“全绿”跳过缺口。</p></div>
+                <div class="fail-block"><span class="k">怎么判定</span><p>任务成功、文件抽检、删除测试、整机恢复是四个等级；正常只代表前三个中的一部分。</p></div>
+              </div>
+              <div class="fail-evidence"><span class="status-badge verified">VERIFIED</span><span class="ev-id">E01</span><span class="ev-id">E03</span><span class="ev-id">E07</span><span class="status-badge assumed">ASSUMED</span><span>告警送达</span><span class="status-badge unknown">UNKNOWN</span><span class="ev-id">E06</span></div>
+            </section>
+
+            <section class="fail-panel" id="fail-panel-main" role="tabpanel" aria-labelledby="fail-tab-main" tabindex="0">
+              <div class="fail-head"><span class="status-badge unknown">MAIN DOWN</span><h3>主 VPS 挂：第二副本和手册接管</h3></div>
+              <div class="fail-grid">
+                <div class="fail-block"><span class="k">还剩什么</span><p>边缘入口可能仍在；第二只增副本、加密 kit、恢复手册和状态记录仍可用。</p></div>
+                <div class="fail-block"><span class="k">缺什么</span><p>主 VPS 上的实时服务与最新状态；主仓库是否可达取决于故障范围。</p></div>
+                <div class="fail-block"><span class="k">人工步骤</span><p>隔离故障主机 → 准备干净 VPS → 从第二副本恢复 → 验证登录/知识库/定时器 → 记录 RTO。</p></div>
+                <div class="fail-block"><span class="k">怎么判定</span><p>能恢复文件不等于能恢复服务；整机 RTO 仍是 UNKNOWN，不拿文件抽检冒充。</p></div>
+              </div>
+              <div class="fail-evidence"><span class="status-badge verified">VERIFIED</span><span class="ev-id">E03</span><span class="ev-id">E05</span><span class="status-badge assumed">ASSUMED</span><span>干净机启动时间</span><span class="status-badge unknown">UNKNOWN</span><span class="ev-id">E06</span></div>
+            </section>
+
+            <section class="fail-panel" id="fail-panel-both" role="tabpanel" aria-labelledby="fail-tab-both" tabindex="0">
+              <div class="fail-head"><span class="status-badge unknown">BOTH DOWN</span><h3>双机挂：只剩对象副本、kit 和文档</h3></div>
+              <div class="fail-grid">
+                <div class="fail-block"><span class="k">还剩什么</span><p>第二只增副本仍在对象存储；加密 kit、恢复手册和公开站点可以作为独立参照。</p></div>
+                <div class="fail-block"><span class="k">缺什么</span><p>两台机器的运行能力、实时遥测、自动化；所有恢复动作退回人工。</p></div>
+                <div class="fail-block"><span class="k">人工步骤</span><p>使用 break-glass 材料 → 在干净机器重建 → 从第二副本恢复 → 复核对象锁与快照数 → 记录失败点。</p></div>
+                <div class="fail-block"><span class="k">怎么判定</span><p>这是“能取回数据”的场景，不是“服务自动切换”；不要写高可用或 failover。</p></div>
+              </div>
+              <div class="fail-evidence"><span class="status-badge verified">VERIFIED</span><span class="ev-id">E04</span><span class="ev-id">E05</span><span class="status-badge assumed">ASSUMED</span><span>对象存储可访问</span><span class="status-badge unknown">UNKNOWN</span><span class="ev-id">E06</span></div>
+            </section>
+
+            <section class="fail-panel" id="fail-panel-credential" role="tabpanel" aria-labelledby="fail-tab-credential" tabindex="0">
+              <div class="fail-head"><span class="status-badge unknown">CREDENTIAL LEAK</span><h3>对象存储凭据泄漏：锁能挡误删，不挡账号级改锁</h3></div>
+              <div class="fail-grid">
+                <div class="fail-block"><span class="k">还剩什么</span><p>已应用的 90 天对象锁、现有快照、加密 kit 和变更记录；删除测试提供了一条已验证的拒绝路径。</p></div>
+                <div class="fail-block"><span class="k">缺什么</span><p>对同账号的信任；持有管理凭据的人可以改锁规则。没有独立账号/独立 provider 的隔离。</p></div>
+                <div class="fail-block"><span class="k">人工步骤</span><p>撤销/轮换凭据 → 冻结或收紧账号权限 → 复核快照与锁状态 → 复制到新信任域 → 做一次恢复抽检。</p></div>
+                <div class="fail-block"><span class="k">怎么判定</span><p>“对象锁拒绝 S3/restic 删除”是 VERIFIED；“账号级操作被挡住”是 ASSUMED 且当前不成立。</p></div>
+              </div>
+              <div class="fail-evidence"><span class="status-badge verified">VERIFIED</span><span class="ev-id">E04</span><span class="ev-id">E16</span><span class="status-badge assumed">ASSUMED</span><span>检测与轮换速度</span><span class="status-badge unknown">UNKNOWN</span><span>账号审计完整性</span></div>
+            </section>
+          </div>
+        </div>
+        <noscript><p class="note">JavaScript 关闭时，四种故障模式会全部展开；标签切换和证据抽屉需要启用 JavaScript。</p></noscript>
+        <div class="evidence-box">
+          <span class="label">EVIDENCE</span>
+          <ul>
+            <li><span class="ev-id">E04 / E16</span> 对象锁与删除测试的边界。</li>
+            <li><span class="ev-id">E12</span> 覆盖检查通过，但有一个已知未覆盖目录：恢复 kit 工作目录。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="drill">
+        <h2>下一次整机演练：7 步清单</h2>
+        <p>在干净机器上做，不用生产机“模拟”。目标不是一次成功，而是记录真实耗时、人工步骤和失败点。</p>
+        <ol class="num-list">
+          <li>准备一台干净 VPS，确认不依赖旧机的隐藏状态。</li>
+          <li>按恢复手册安装 restic 和基础依赖，记录开始时间。</li>
+          <li>从第二副本恢复最新快照；先做 1% 读数据校验。</li>
+          <li>恢复 Vaultwarden staging 数据与必要配置，验证解密链。</li>
+          <li>启动核心服务，检查登录、知识库入口和备份定时器。</li>
+          <li>做一次文件级抽检与一次真实删除测试（在隔离目标上）。</li>
+          <li>记录“从开始到服务可用”的 RTO、人工步骤、失败点和回滚；完成后把 E06 从 C 升级。</li>
+        </ol>
+        <div class="callout">
+          <span class="label">NOT A FULL 3-2-1</span>
+          <p>两份副本同 provider、同账号；另有加密 kit，但不是独立账号/地理隔离。页面写“双仓库 + 锁 + kit”，不写“完整 3-2-1”。</p>
+        </div>
+        <p class="source-line">把这条证据链拆成方法：<a href="product.html">Recovery Evidence Audit</a>（产品附录，不进主导航）。</p>
+      </section>
+
+      <nav class="page-nav" aria-label="页面导航">
+        <a href="knowledge.html"><span aria-hidden="true">←</span> 上一页 / 知识</a>
+        <span class="mono muted">04 / 06</span>
+        <a href="risk.html">下一页 / 风险 <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="en-summary" id="en" aria-labelledby="en-title">
+    <div class="wrap en-grid">
+      <div>
+        <p class="mono muted" style="margin-bottom:6px">ENGLISH SUMMARY</p>
+        <h2 id="en-title">A green backup job is not proof of recovery.</h2>
+      </div>
+      <div class="en-copy" lang="en">
+        <p>The evidence ladder has four levels. L1 is a successful backup with <code>checkOk=true</code>; L2 is a file-level restore spot check; L3 is a real delete attempt refused by the object lock; L4 is a full-machine restore on a clean host with a measured RTO.</p>
+        <p>This lab has reached L1, L2, and one branch of L3. The primary backup succeeded in 118 seconds at about 2.72 GB. The second copy holds one snapshot at about 2.47 GB. A real <code>DeleteObject</code> returned <code>对象锁策略拒绝</code> and the snapshot remained. A file-level restore and a 1% read-data check passed.</p>
+        <p>L4 has not been tested. There is no clean-host recovery and no RTO number. The second copy is in the same cloud account, so the lock stops accidental deletion but not an account credential changing the lock. This is not a complete 3-2-1 setup.</p>
+        <p><a href="risk.html">See the risk register</a> · <a href="product.html">See the audit method</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>AGENT-READY INFRASTRUCTURE LAB</strong>
+        <p>一个个人 lab：把密钥、知识、备份与恢复做成可检查、可交接的系统。不是企业架构，也不是服务售卖页。</p>
+      </div>
+      <div class="footer-col">
+        <span class="k">METHOD</span>
+        <a href="product.html">2 个 wedge + Scorecard v0</a>
+        <a href="recovery.html">恢复证据</a>
+        <a href="risk.html">残余风险</a>
+      </div>
+      <div class="footer-col">
+        <span class="k">COLOPHON</span>
+        <p>Personal project, not employer.<br>No client data. No real credentials.</p>
+        <p style="margin-top:10px">Last verified 2026-12-04<br>Static MVP / 7 pages</p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 / KYLIN</span>
+      <span>BUILT WITH EVIDENCE, NOT ADJECTIVES.</span>
+      <span>CONTACT / <a href="mailto:hello@agentreadylab.geis.de5.net">hello@agentreadylab.geis.de5.net</a></span>
+      <span>BUILT BY KYLIN · ZH / EN</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

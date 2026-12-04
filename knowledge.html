@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知识：Agent 不需要更多文档，它需要一张地图 — Agent-ready Infrastructure Lab</title>
+<link rel="canonical" href="https://agentreadylab.geis.de5.net/knowledge.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent-ready Infrastructure Lab">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="知识：Agent 不需要更多文档，它需要一张地图 — Agent-ready Infrastructure Lab">
+<meta property="og:description" content="个人知识库的入口、schema、检索、核验与回写：186 张卡、147 张 active、36/77 有核验日期，缺口明确标注。">
+<meta property="og:url" content="https://agentreadylab.geis.de5.net/knowledge.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent-ready Infrastructure Lab：一个人，也能把备份、知识、密钥做成可检查的系统。">
+<meta name="twitter:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta name="theme-color" content="#F2EEE3">
+<meta name="author" content="Kylin">
+<meta name="description" content="个人知识库的入口、schema、检索、核验与回写：186 张卡、147 张 active、36/77 有核验日期，缺口明确标注。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>AGENT-READY</strong><span>INFRASTRUCTURE LAB</span></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="system.html">系统</a>
+      <a href="knowledge.html" aria-current="page">知识</a>
+      <a href="recovery.html">恢复</a>
+      <a href="risk.html">风险</a>
+      <a href="changes.html">变更</a>
+      <a class="lang" href="index.html#en" lang="en">EN</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-open="false">
+    <a href="index.html">首页 / Home</a>
+    <a href="system.html">系统 / System</a>
+    <a href="knowledge.html">知识 / Knowledge</a>
+    <a href="recovery.html">恢复 / Recovery</a>
+    <a href="risk.html">风险 / Risk</a>
+    <a href="changes.html">变更 / Changes</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span> ARCHITECT / KNOWLEDGE</p>
+      <h1 id="page-title">Agent 不需要更多文档，它需要一张地图。</h1>
+      <p class="page-lede">一个可用的知识库，不是“文件很多”，而是 Agent 能找到入口、读懂 schema、引用正确版本、在权限边界内取用，并且把新结论写回去。</p>
+      <div class="page-meta">
+        <span>AS OF 2026-12-04</span>
+        <span>EVIDENCE E08 / E09 / E10 / E15</span>
+        <span>SCALE: 186 CARDS / 27 PROJECTS</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <div class="wrap content">
+      <ul class="toc" aria-label="本页目录">
+        <li><a href="#map">01 / 地图</a></li>
+        <li><a href="#schema">02 / Schema</a></li>
+        <li><a href="#retrieval">03 / 检索</a></li>
+        <li><a href="#quality">04 / 质量门</a></li>
+        <li><a href="#freshness">05 / 新鲜度</a></li>
+        <li><a href="#eval">06 / 评测</a></li>
+      </ul>
+
+      <div class="claim-box">
+        <span class="label">CLAIM</span>
+        <p>知识库的价值不在“存了多少”，而在“下一次任务能不能少问一遍、少错一次”。</p>
+      </div>
+
+      <section class="section" id="map">
+        <h2>一张地图：入口、卡片、项目</h2>
+        <p>这套知识库是一个 Obsidian vault，用固定入口串起知识卡、项目卡、流程和密钥元数据。它不是把所有内容倒进一个搜索框，而是让 Agent 先知道“该看哪一类卡、哪张卡是当前版本”。</p>
+        <div class="three-col">
+          <div class="card"><span class="k">CARDS</span><h3>186 张</h3><p>截至 2026-12-03/04 的扫描结果；包括知识卡、secret 元数据卡、workflow 卡和项目材料。</p></div>
+          <div class="card"><span class="k">PROJECTS</span><h3>27 个</h3><p>项目卡提供上下文、状态和负责人；不是按文件夹猜项目。</p></div>
+          <div class="card"><span class="k">ACTIVE</span><h3>147 张</h3><p>active 不等于“已验证”；其中知识卡 77 张，36 张有核验日期。</p></div>
+        </div>
+        <div class="evidence-box">
+          <span class="label">EVIDENCE</span>
+          <ul>
+            <li><span class="ev-id">E08</span> 186 张卡、27 个项目、97 张知识卡、147 张 active；STATUS 生成于 2026-12-03，现场扫描 186 张。</li>
+            <li><span class="ev-id">E09</span> 知识卡 36/77 有 verified；41 张缺日期；已知日期中 0 张超过 90 天。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="schema">
+        <h2>Schema：先让卡片可比较，再让 Agent 可引用</h2>
+        <p>每张卡固定 9 个字段，至少覆盖身份、状态、owner、来源、核验日期、摘要和关联。字段名以内部 schema 为准，公开页只讲约束，不展开内部字段表。</p>
+        <div class="flow">
+          <div class="flow-step"><span class="n">01</span><div><h3>身份与类型</h3><p>这张卡是什么、属于哪个项目、和哪些卡有关；避免同名卡互相覆盖。</p></div></div>
+          <div class="flow-step"><span class="n">02</span><div><h3>状态与 owner</h3><p>active / archived / draft；谁负责复核，过期时找谁，不靠“大家都知道”。</p></div></div>
+          <div class="flow-step"><span class="n">03</span><div><h3>来源与核验日期</h3><p>结论从哪里来、什么时候核验；没有日期的卡不能当作当前事实。</p></div></div>
+          <div class="flow-step"><span class="n">04</span><div><h3>摘要与关联</h3><p>给 Agent 的短上下文和跳转路径；引用时能回到原卡，而不是只给一段摘要。</p></div></div>
+        </div>
+        <p class="note">Schema 的作用不是“好看”，是让 lint、检索、引用和回写有共同的锚点。</p>
+      </section>
+
+      <section class="section" id="retrieval">
+        <h2>检索：先词法，再引用，最后才谈语义</h2>
+        <p>当前检索以词法和结构化字段为主，不把“向量库”当默认答案。原因是：知识库规模还小，先把入口和引用做对，比先上语义检索更能暴露问题。</p>
+        <div class="two-col">
+          <div class="card">
+            <span class="k">WORKS NOW</span>
+            <h3>能找到、能回指</h3>
+            <p>按项目、类型、状态和关键词检索；结果必须带卡片引用和核验日期。找不到时明确说“没有”，不编一张卡。</p>
+          </div>
+          <div class="card">
+            <span class="k">NOT YET</span>
+            <h3>还没有语义评测</h3>
+            <p>10 题 Agent 评测已设计，覆盖答案、引用、过期上下文、提示注入、权限和人工确认；尚未执行，因此没有准确率。</p>
+          </div>
+        </div>
+        <div class="risk-box">
+          <span class="label">RESIDUAL RISK</span>
+          <ul>
+            <li>词法检索会漏掉同义表达；当前没有召回率数据。</li>
+            <li>“引用存在”不等于“引用正确”；评测没跑之前，不能写 Agent 准确率。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="quality">
+        <h2>质量门：lint、audit、doctor 各管一段</h2>
+        <p>三个检查不是互相替代：lint 看结构，audit 看项目卡完整性，doctor 看生成文档是否过期。把它们混成一个“全绿”，会掩盖真实缺口。</p>
+        <div class="table-like" role="table" aria-label="知识库质量检查">
+          <div class="row head" role="row"><span>检查</span><span>当前结果</span><span>它不能证明什么</span></div>
+          <div class="row" role="row"><span data-label="检查"><strong>lint</strong></span><span data-label="当前结果">186 张卡，0 错误 / 0 警告</span><span data-label="不能证明">不能证明内容正确，也不能证明核验日期存在</span></div>
+          <div class="row" role="row"><span data-label="检查"><strong>audit</strong></span><span data-label="当前结果">1 个项目卡缺 5 个章节；1 个项目卡状态为 planning</span><span data-label="不能证明">不能证明所有项目卡都完整</span></div>
+          <div class="row" role="row"><span data-label="检查"><strong>doctor</strong></span><span data-label="当前结果">3 个生成文档过期</span><span data-label="不能证明">不能证明入口当前，也不能把 doctor 写成全绿</span></div>
+        </div>
+        <p class="source-line">证据：E10；检查日期 2026-12-04。数字只代表这一时点。</p>
+      </section>
+
+      <section class="section" id="freshness">
+        <h2>新鲜度：36/77 有核验日期，不是一个漂亮的覆盖率</h2>
+        <p>知识卡 77 张 active，36 张有 <code>verified</code>，41 张缺失；有日期的 36 张里，0 张超过 90 天。这个结果说明“有日期的没有过期”，不说明“全部知识都新鲜”。</p>
+        <div class="score-bars" aria-label="知识卡核验覆盖率 36/77">
+          <div class="score-row"><span class="label">知识卡 verified</span><span class="bar"><span style="width:46.8%"></span></span><span class="val">36 / 77</span></div>
+          <div class="score-row"><span class="label">缺失核验日期</span><span class="bar"><span style="width:53.2%;background:var(--warning)"></span></span><span class="val">41</span></div>
+          <div class="score-row"><span class="label">已知超过 90 天</span><span class="bar"><span style="width:1%;background:var(--verified)"></span></span><span class="val">0</span></div>
+        </div>
+        <div class="risk-box">
+          <span class="label">READ THIS BEFORE THE NUMBER</span>
+          <ul>
+            <li><strong>缺失 ≠ 过期。</strong> 41 张缺日期，不能直接写成“41 张过期”。</li>
+            <li><strong>有日期 ≠ 独立核验。</strong> <code>verified</code> 可能是自报；没有第三方复核。</li>
+            <li><strong>覆盖率不足 90%。</strong> 所以不能把知识库写成“全部新鲜”。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="eval">
+        <h2>Agent 评测：10 题已设计，还没执行</h2>
+        <p>评测集覆盖六类问题：答案正确、引用正确、过期上下文、提示注入、权限边界、人工确认。设计完成不等于通过；没有跑之前，页面不写准确率。</p>
+        <div class="two-col">
+          <div class="card"><span class="k">DESIGNED</span><h3>10 道题</h3><p>题干、期望引用、可接受答案和失败样例已定义；用于比较改造前后，而不是刷分。</p></div>
+          <div class="card"><span class="k">NOT RUN</span><h3>0 次执行</h3><p>没有准确率、没有误答率、没有 Time-to-context；这是当前知识页最重要的未验证项。</p></div>
+        </div>
+        <div class="evidence-box">
+          <span class="label">EVIDENCE</span>
+          <ul>
+            <li><span class="ev-id">E15</span> Agent 评测未建（P2 才交付设计）；没有准确率，不能写“Agent 准确率 X%”。</li>
+            <li><span class="ev-id">E14</span> Time-to-context 未测；计划用 5 个固定任务测中位时间。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="writeback">
+        <h2>回写：下一次任务不从零开始</h2>
+        <p>任务结束后，至少回写三件事：新结论、被推翻的旧结论、下一次要注意的约束。回写目标不是“写一篇总结”，而是让下一张卡更接近当前事实。</p>
+        <ol class="num-list">
+          <li>先改项目卡或知识卡，再改生成文档；避免入口指向旧状态。</li>
+          <li>写清来源和核验日期；没有来源的结论降级为“待核验”。</li>
+          <li>把未验证项留在卡上，不为了好看删掉。</li>
+        </ol>
+        <div class="risk-box">
+          <span class="label">RESIDUAL RISK</span>
+          <ul>
+            <li>当前回写靠人，不是自动工作流；任务忙时仍可能漏写。</li>
+            <li>生成文档过期时，入口会指向旧状态；doctor 已报 3 个过期文档。</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="page-nav" aria-label="页面导航">
+        <a href="system.html"><span aria-hidden="true">←</span> 上一页 / 系统</a>
+        <span class="mono muted">03 / 06</span>
+        <a href="recovery.html">下一页 / 恢复 <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="en-summary" id="en" aria-labelledby="en-title">
+    <div class="wrap en-grid">
+      <div>
+        <p class="mono muted" style="margin-bottom:6px">ENGLISH SUMMARY</p>
+        <h2 id="en-title">An agent needs a map, not another pile of documents.</h2>
+      </div>
+      <div class="en-copy" lang="en">
+        <p>The knowledge base is an Obsidian vault with one entry point, a fixed card schema, project cards, lexical retrieval, and citation requirements. As of 2026-12-04 it holds 186 cards, 27 projects, and 147 active cards.</p>
+        <p>Scale is not the same as quality. Only 36 of 77 active knowledge cards have a verification date; 41 are missing one. Among the dated cards, none are older than 90 days, but that does not mean the whole base is fresh.</p>
+        <p>Structural lint reports 0 errors. The audit still finds one project card missing five sections and one in planning status. The doctor reports three generated documents as stale. A 10-question agent evaluation is designed but has not been run, so no accuracy number is claimed.</p>
+        <p><a href="risk.html">See how these gaps are tracked</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>AGENT-READY INFRASTRUCTURE LAB</strong>
+        <p>一个个人 lab：把密钥、知识、备份与恢复做成可检查、可交接的系统。不是企业架构，也不是服务售卖页。</p>
+      </div>
+      <div class="footer-col">
+        <span class="k">METHOD</span>
+        <a href="product.html">2 个 wedge + Scorecard v0</a>
+        <a href="recovery.html">恢复证据</a>
+        <a href="risk.html">残余风险</a>
+      </div>
+      <div class="footer-col">
+        <span class="k">COLOPHON</span>
+        <p>Personal project, not employer.<br>No client data. No real credentials.</p>
+        <p style="margin-top:10px">Last verified 2026-12-04<br>Static MVP / 7 pages</p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 / KYLIN</span>
+      <span>BUILT WITH EVIDENCE, NOT ADJECTIVES.</span>
+      <span>CONTACT / <a href="mailto:hello@agentreadylab.geis.de5.net">hello@agentreadylab.geis.de5.net</a></span>
+      <span>BUILT BY KYLIN · ZH / EN</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,14 @@
+{
+  "name": "agentreadylab-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public static portfolio for the Agent-ready Infrastructure Lab.",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

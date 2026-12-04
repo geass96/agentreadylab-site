@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>产品附录：这套 lab 也能拆成方法 — Agent-ready Infrastructure Lab</title>
+<link rel="canonical" href="https://agentreadylab.geis.de5.net/product.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Agent-ready Infrastructure Lab">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="产品附录：这套 lab 也能拆成方法 — Agent-ready Infrastructure Lab">
+<meta property="og:description" content="两个审计 wedge、一张 v0 Scorecard、30/60/90 方法。面试展示与公司内部方法，不做真实销售。">
+<meta property="og:url" content="https://agentreadylab.geis.de5.net/product.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Agent-ready Infrastructure Lab：一个人，也能把备份、知识、密钥做成可检查的系统。">
+<meta name="twitter:image" content="https://agentreadylab.geis.de5.net/assets/og-cover.png">
+<meta name="theme-color" content="#F2EEE3">
+<meta name="author" content="Kylin">
+<meta name="description" content="两个审计 wedge、一张 v0 Scorecard、30/60/90 方法。面试展示与公司内部方法，不做真实销售。">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>AGENT-READY</strong><span>INFRASTRUCTURE LAB</span></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html">首页</a>
+      <a href="system.html">系统</a>
+      <a href="knowledge.html">知识</a>
+      <a href="recovery.html">恢复</a>
+      <a href="risk.html">风险</a>
+      <a href="changes.html">变更</a>
+      <a class="lang" href="#en" lang="en">EN</a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" data-open="false">
+    <a href="index.html">首页 / Home</a>
+    <a href="system.html">系统 / System</a>
+    <a href="knowledge.html">知识 / Knowledge</a>
+    <a href="recovery.html">恢复 / Recovery</a>
+    <a href="risk.html">风险 / Risk</a>
+    <a href="changes.html">变更 / Changes</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="eyebrow mono"><span class="dot" aria-hidden="true"></span> PRODUCT / APPENDIX</p>
+      <h1 id="page-title">这套 lab 也能拆成方法。</h1>
+      <p class="page-lede">两个审计 wedge、一张 Scorecard，以及如果放进公司前 90 天怎么做。这里是面试展示与公司内部方法，不做真实销售。</p>
+      <div class="page-meta">
+        <span>SCORECARD v0 / n=1</span>
+        <span>22 / 36 = 61 / 100 → OPERABLE</span>
+        <span>NOT A SALES PAGE</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-body">
+    <div class="wrap content">
+      <ul class="toc" aria-label="本页目录">
+        <li><a href="#boundary">01 / 边界</a></li>
+        <li><a href="#wedge-a">02 / Recovery Audit</a></li>
+        <li><a href="#wedge-b">03 / Knowledge Audit</a></li>
+        <li><a href="#scorecard">04 / Scorecard</a></li>
+        <li><a href="#roadmap">05 / 30/60/90</a></li>
+        <li><a href="#alternatives">06 / 替代对比</a></li>
+      </ul>
+
+      <div class="claim-box">
+        <span class="label">CLAIM</span>
+        <p>这套系统可以拆成两个可复用的审计方法；但方法还没有外部验证，不能包装成“已验证的生意”。</p>
+      </div>
+
+      <section class="section cv-auto" id="boundary" style="--cv-h:437px">
+        <h2>先划边界：这不是服务售卖页</h2>
+        <p>本页用于 AI PM / 平台负责人的面试展示，以及公司内部方法讨论。所有 buyer、pain、price 都是 <code>hypothesis</code>；没有客户 Logo、收入、市场排名，也没有“立即购买/预约咨询”按钮。</p>
+        <div class="two-col">
+          <div class="card"><span class="k">WHAT IT IS</span><h3>一套诊断方法</h3><p>把“备份是否可信”“知识库是否 Agent-ready”拆成可检查的问题、证据和 90 天路线图。</p></div>
+          <div class="card"><span class="k">WHAT IT IS NOT</span><h3>不是认证，也不是外包</h3><p>不做合规认证、不替代 24/7 运维、不承诺“绝对不丢”；不把 v0 Scorecard 当行业标准。</p></div>
+        </div>
+        <div class="risk-box">
+          <span class="label">RESIDUAL RISK</span>
+          <ul>
+            <li>Scorecard 是 v0，没有外部验证；61 分不是行业平均。</li>
+            <li>两个 wedge 没有真实客户、没有收入、没有案例；不能写成“已验证的生意”。</li>
+            <li>整机 RTO、Agent 评测、结构化变更仍未完成；服务交付会受这些缺口限制。</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section cv-auto" id="wedge-a" style="--cv-h:500px">
+        <h2>Wedge A：Recovery Evidence Audit</h2>
+        <p>买家假设：5–50 人 AI-native 团队、创始人、运维/安全负责人。痛点不是“没有备份”，而是“备份任务绿了，但没人证明能恢复”。</p>
+        <div class="wedge">
+          <span class="kicker">2-HOUR READ-ONLY ASSESSMENT / HYPOTHESIS</span>
+          <h3>从“任务成功”走到“恢复证据链”</h3>
+          <div class="kv">
+            <span class="k">30 min</span><span class="v">资产、仓库、保留策略盘点：有哪些副本、是否同账号、锁规则是什么。</span>
+            <span class="k">30 min</span><span class="v">看备份状态、删除测试、文件级恢复抽检；区分“成功”与“可恢复”。</span>
+            <span class="k">30 min</span><span class="v">走失败矩阵：单机、双机、密钥丢失、关键人不可用。</span>
+            <span class="k">30 min</span><span class="v">填 Scorecard，产出 90 天路线图与高风险缺口。</span>
+          </div>
+          <p><strong>交付：</strong>Scorecard、风险登记册、90 天路线图、恢复证据 6 项检查表。</p>
+          <p><strong>已有证据：</strong>E01 / E03 / E04 / E05。<strong>缺口：</strong>整机 RTO 未演练；第二副本滞后；同账号；覆盖 warning。</p>
+          <p class="price-line">PRICE HYPOTHESIS, NOT A QUOTE: ¥3k–8k / 次</p>
+        </div>
+      </section>
+
+      <section class="section cv-auto" id="wedge-b" style="--cv-h:532px">
+        <h2>Wedge B：Agent-Ready Knowledge Audit</h2>
+        <p>买家假设：AI 团队负责人、工程效能、内部 AI 平台、知识管理。痛点不是“文档少”，而是 Agent 找不到、引用错、读过期内容，或者把密钥读进上下文。</p>
+        <div class="wedge">
+          <span class="kicker">FIVE CHECKS / HYPOTHESIS</span>
+          <h3>从“文档很多”走到“Agent 能找到、引用、限权、回写”</h3>
+          <div class="kv">
+            <span class="k">入口</span><span class="v">是否有唯一、当前、Agent 可读的入口；过期时谁负责。</span>
+            <span class="k">Schema</span><span class="v">卡片是否有稳定字段；lint 是否能约束；例外是否登记。</span>
+            <span class="k">检索</span><span class="v">能否按项目/类型/关键词找到，并回到原卡引用。</span>
+            <span class="k">权限</span><span class="v">元数据与值是否分离；Agent 取用是否最小权限。</span>
+            <span class="k">回写</span><span class="v">任务结束是否更新卡片和生成文档；下一次是否从零开始。</span>
+          </div>
+          <p><strong>交付：</strong>Scorecard、改造清单、10 题 Agent 评测集、90 天建议。</p>
+          <p><strong>已有证据：</strong>E08 / E09 / E10 / E15。<strong>缺口：</strong>41 张缺 verified；doctor 非绿色；评测未跑；词法检索。</p>
+          <p class="price-line">PRICE HYPOTHESIS, NOT A QUOTE: ¥5k–15k / 次</p>
+        </div>
+      </section>
+
+      <section class="section" id="scorecard">
+        <h2>Scorecard v0：6 维 12 题，22/36</h2>
+        <p>每题 0–3 分，满分 36；折算 61/100，档位 <code>Operable</code>。硬门槛 S4.2（整机恢复）=1，所以即使其他项更高，也不能进 <code>Evidence-backed</code>。</p>
+        <div class="score-bars" aria-label="Scorecard 六维得分">
+          <div class="score-row"><span class="label">入口 / Context</span><span class="bar"><span style="width:66.7%"></span></span><span class="val">4 / 6</span></div>
+          <div class="score-row"><span class="label">知识 / Freshness</span><span class="bar"><span style="width:83.3%"></span></span><span class="val">5 / 6</span></div>
+          <div class="score-row"><span class="label">密钥 / Least privilege</span><span class="bar"><span style="width:83.3%"></span></span><span class="val">5 / 6</span></div>
+          <div class="score-row"><span class="label">恢复 / Recovery</span><span class="bar"><span style="width:50%"></span></span><span class="val">3 / 6</span></div>
+          <div class="score-row"><span class="label">变更 / Rollback</span><span class="bar"><span style="width:33.3%"></span></span><span class="val">2 / 6</span></div>
+          <div class="score-row"><span class="label">Agent / Guardrails</span><span class="bar"><span style="width:50%"></span></span><span class="val">3 / 6</span></div>
+        </div>
+        <div class="kv">
+          <span class="k">总分</span><span class="v"><strong>22 / 36 = 61 / 100</strong>；档位 <strong>Operable</strong>，不是 Agent-ready。</span>
+          <span class="k">强项</span><span class="v">Schema、密钥分离、双副本/锁有真实证据。</span>
+          <span class="k">弱项</span><span class="v">整机 RTO、变更结构化、回滚测试、提示注入都未完成。</span>
+          <span class="k">偏差</span><span class="v">n=1，评估人就是建设者，容易高估；必须用 3 人试填校正。</span>
+        </div>
+        <div class="callout">
+          <span class="label">HARD GATES</span>
+          <p>S3.1（密钥分离）或 S6.1（提示注入）为 0：总分最高按 50 计。S4.2（整机恢复）≤1：最高只能到 Operable（75）。S2.2（知识核验）为 0：最高只能到 Operable（75）。</p>
+        </div>
+        <p class="source-line">完整 12 题与评分锚点保留在内部评估包；本页不把 61 分写成“通过”或“行业平均”。</p>
+
+        <details class="scorecard-drawer" id="scorecard-details">
+          <summary class="scorecard-summary">
+            <span><strong>12 题 Scorecard 计算器</strong><span>默认 22/36 · 本地计算 · 不上传</span></span>
+            <span class="summary-action" aria-hidden="true"></span>
+          </summary>
+          <div class="scorecard-tool" id="scorecard-tool" data-scorecard>
+          <h3>自己填一遍：12 题，本地计算</h3>
+          <p class="tool-intro">默认载入 2026-12-04 的自测值（n=1，评估人就是建设者）。答案只在当前浏览器里计算，不上传、不保存。</p>
+          <div class="scorecard-dimensions">
+            <fieldset class="scorecard-dimension">
+              <legend>01 / 入口 · CONTEXT</legend>
+              <div class="scorecard-question"><label for="s1-1">S1.1 新任务能在 2 分钟内找到入口与 owner</label><select id="s1-1" data-score="s1-1"><option value="0">0 没有入口</option><option value="1">1 靠口头</option><option value="2" selected>2 有文档</option><option value="3">3 可验证</option></select></div>
+              <div class="scorecard-question"><label for="s1-2">S1.2 请求按规则落到固定入口，不靠私聊</label><select id="s1-2" data-score="s1-2"><option value="0">0 无路由</option><option value="1">1 临时分配</option><option value="2" selected>2 有规则</option><option value="3">3 有回执</option></select></div>
+            </fieldset>
+            <fieldset class="scorecard-dimension">
+              <legend>02 / 知识 · FRESHNESS</legend>
+              <div class="scorecard-question"><label for="s2-1">S2.1 知识卡 9 字段 schema 齐全</label><select id="s2-1" data-score="s2-1"><option value="0">0 无 schema</option><option value="1">1 部分字段</option><option value="2">2 基本齐全</option><option value="3" selected>3 可校验</option></select></div>
+              <div class="scorecard-question"><label for="s2-2">S2.2 近 90 天有 verified 的卡片达到覆盖线</label><select id="s2-2" data-score="s2-2"><option value="0">0 未核验</option><option value="1">1 少数核验</option><option value="2" selected>2 过半核验</option><option value="3">3 覆盖且可追溯</option></select></div>
+            </fieldset>
+            <fieldset class="scorecard-dimension">
+              <legend>03 / 密钥 · LEAST PRIVILEGE</legend>
+              <div class="scorecard-question"><label for="s3-1">S3.1 生产密钥与个人凭据分离</label><select id="s3-1" data-score="s3-1"><option value="0">0 混用</option><option value="1">1 部分分离</option><option value="2">2 有边界</option><option value="3" selected>3 可审计</option></select></div>
+              <div class="scorecard-question"><label for="s3-2">S3.2 每个 Agent 只拿任务所需凭据</label><select id="s3-2" data-score="s3-2"><option value="0">0 共享</option><option value="1">1 人工约束</option><option value="2" selected>2 有策略</option><option value="3">3 到期回收</option></select></div>
+            </fieldset>
+            <fieldset class="scorecard-dimension">
+              <legend>04 / 恢复 · RECOVERY</legend>
+              <div class="scorecard-question"><label for="s4-1">S4.1 至少一条文件级恢复抽检通过</label><select id="s4-1" data-score="s4-1"><option value="0">0 没试过</option><option value="1">1 只看任务绿</option><option value="2" selected>2 抽检通过</option><option value="3">3 定期抽检</option></select></div>
+              <div class="scorecard-question"><label for="s4-2">S4.2 干净机器整机恢复并记录 RTO</label><select id="s4-2" data-score="s4-2"><option value="0">0 未演练</option><option value="1" selected>1 有清单</option><option value="2">2 演练一次</option><option value="3">3 有 RTO 且复盘</option></select></div>
+            </fieldset>
+            <fieldset class="scorecard-dimension">
+              <legend>05 / 变更 · ROLLBACK</legend>
+              <div class="scorecard-question"><label for="s5-1">S5.1 变更卡有原因 / 验证 / 回滚 / 复核</label><select id="s5-1" data-score="s5-1"><option value="0">0 无记录</option><option value="1" selected>1 只有原因</option><option value="2">2 有模板</option><option value="3">3 全字段可查</option></select></div>
+              <div class="scorecard-question"><label for="s5-2">S5.2 最近一次变更做过回滚或回滚演练</label><select id="s5-2" data-score="s5-2"><option value="0">0 没回滚过</option><option value="1" selected>1 口头计划</option><option value="2">2 演练过</option><option value="3">3 真实回滚成功</option></select></div>
+            </fieldset>
+            <fieldset class="scorecard-dimension">
+              <legend>06 / AGENT · GUARDRAILS</legend>
+              <div class="scorecard-question"><label for="s6-1">S6.1 做过提示注入 / 越权测试</label><select id="s6-1" data-score="s6-1"><option value="0">0 没做</option><option value="1" selected>1 有清单</option><option value="2">2 跑过部分</option><option value="3">3 有记录</option></select></div>
+              <div class="scorecard-question"><label for="s6-2">S6.2 高风险动作人工确认且留痕</label><select id="s6-2" data-score="s6-2"><option value="0">0 自动执行</option><option value="1">1 口头确认</option><option value="2" selected>2 有审批</option><option value="3">3 审批 + 审计</option></select></div>
+            </fieldset>
+          </div>
+          <div class="scorecard-output" aria-live="polite">
+            <div>
+              <div class="scorecard-result-label">SCORE</div>
+              <div class="scorecard-score"><span data-sc-total>22</span><small> / 36</small></div>
+              <div class="scorecard-result-label" style="margin-top:12px">NORMALIZED</div>
+              <div class="scorecard-score" style="font-size:24px"><span data-sc-normalized>61</span><small> / 100</small></div>
+            </div>
+            <div>
+              <div class="scorecard-result-label">TIER</div>
+              <h4 class="scorecard-tier" data-sc-tier>Operable</h4>
+              <p class="scorecard-note" data-sc-note>61/100；分数只用于诊断，不是认证。</p>
+              <ul class="scorecard-gates" data-sc-gates></ul>
+              <p class="scorecard-next" data-sc-next></p>
+            </div>
+          </div>
+          <div class="scorecard-actions">
+            <button type="button" data-score-load>载入我的自测</button>
+            <button type="button" data-score-reset>全部归零</button>
+            <button type="button" data-score-print>打印 / 导出 PDF</button>
+          </div>
+          <p class="print-note">打印时只输出这块 Scorecard；在打印对话框里选“另存为 PDF”。答案不上传、不写入本地存储。</p>
+          </div>
+        </details>
+      </section>
+
+      <section class="section cv-auto" id="roadmap" style="--cv-h:277px">
+        <h2>如果放进公司：30 / 60 / 90</h2>
+        <div class="three-col">
+          <div class="card"><span class="k">30 DAYS</span><h3>先做证据</h3><p>选一个真实 AI 工作流；画入口图；做一次恢复抽检；跑一次 10 题 Agent 评测基线。产出一页现状 + Scorecard + 三个高风险缺口。</p></div>
+          <div class="card"><span class="k">60 DAYS</span><h3>修 Top 3 缺口</h3><p>入口、密钥边界、恢复抽检；建变更模板（原因/验证/回滚/复核）；列高风险动作：删快照、改锁、轮换密钥、覆盖生产、对外发布。</p></div>
+          <div class="card"><span class="k">90 DAYS</span><h3>做一次演练</h3><p>整机/关键服务恢复演练，记录 RTO；复跑 10 题评测，统计 Time-to-context；决定 build/buy，产出季度复盘。</p></div>
+        </div>
+        <p class="note">90 天做不到整机恢复，就标“未验证”，不要把“计划中”写成“已完成”。</p>
+      </section>
+
+      <section class="section cv-auto" id="alternatives" style="--cv-h:383px">
+        <h2>替代对比：它不替代什么</h2>
+        <div class="table-like" role="table" aria-label="替代方案对比">
+          <div class="row head" role="row"><span role="columnheader">替代品</span><span role="columnheader">它解决什么</span><span role="columnheader">这个 wedge 的差异</span></div>
+          <div class="row" role="row"><span role="cell" data-label="替代品"><strong>Notion / Confluence</strong></span><span role="cell" data-label="解决">文档存储与协作</span><span role="cell" data-label="差异">审计 Agent 能否正确使用，不替代文档平台</span></div>
+          <div class="row" role="row"><span role="cell" data-label="替代品"><strong>密码管理器</strong></span><span role="cell" data-label="解决">密钥存储 / TOTP</span><span role="cell" data-label="差异">审计边界、最小权限、break-glass，不替代密码管理器</span></div>
+          <div class="row" role="row"><span role="cell" data-label="替代品"><strong>备份厂商</strong></span><span role="cell" data-label="解决">备份 / 保留 / 恢复产品</span><span role="cell" data-label="差异">vendor-neutral 的恢复证据审计，不替代备份产品</span></div>
+          <div class="row" role="row"><span role="cell" data-label="替代品"><strong>MSP / 外包运维</strong></span><span role="cell" data-label="解决">日常运维 / 监控</span><span role="cell" data-label="差异">2 小时只读诊断 + 90 天路线图，不替代 24/7 运维</span></div>
+          <div class="row" role="row"><span role="cell" data-label="替代品"><strong>通用 AI 咨询</strong></span><span role="cell" data-label="解决">战略 / 场景 / 模型</span><span role="cell" data-label="差异">只聚焦五条证据链，不替代咨询</span></div>
+        </div>
+      </section>
+
+      <section class="section cv-auto" id="validation" style="--cv-h:352px">
+        <h2>验证计划：0 次外部验证，先别写“可商业化”</h2>
+        <p>计划：3 次同行 dry-run；3 次 Scorecard 试填；3 个痛点访谈；最多 1 个内部试点。停止条件：3 次 dry-run 都得不出可执行路线图，或买家只愿为工具付费、不愿为证据付费，就缩小 wedge。</p>
+        <p><strong>当前：</strong>0 次外部验证；没有客户、收入、案例。价格只作一行假设，不做套餐表；不承诺“绝对不会丢/绝对安全”。</p>
+        <div class="evidence-box">
+          <span class="label">EVIDENCE</span>
+          <ul>
+            <li><span class="ev-id">E01 / E03 / E04 / E05</span> 恢复证据：双仓库、锁、删除测试、文件级抽检。</li>
+            <li><span class="ev-id">E08 / E09 / E10 / E15</span> 知识证据：186 卡、36/77 核验、lint/audit/doctor、评测未执行。</li>
+            <li><span class="ev-id">SCORECARD</span> 22/36 = 61/100；n=1；Operable，不是 Agent-ready。</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="page-nav" aria-label="页面导航">
+        <a href="changes.html"><span aria-hidden="true">←</span> 上一页 / 变更</a>
+        <span class="mono muted">APPENDIX</span>
+        <a href="recovery.html">回到恢复证据 <span aria-hidden="true">→</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="en-summary cv-auto" id="en" style="--cv-h:273px" aria-labelledby="en-title">
+    <div class="wrap en-grid">
+      <div>
+        <p class="mono muted" style="margin-bottom:6px">ENGLISH SUMMARY</p>
+        <h2 id="en-title">A method appendix, not a service storefront.</h2>
+      </div>
+      <div class="en-copy" lang="en">
+        <p>The lab can be decomposed into two audit wedges: a Recovery Evidence Audit and an Agent-Ready Knowledge Audit. Both start from evidence, not tool purchases. The first checks whether a backup can actually be restored; the second checks whether an agent can find, cite, limit, and write back knowledge.</p>
+        <p>The v0 Scorecard has six dimensions and 12 questions. This lab scores 22/36, or 61/100, which lands at <code>Operable</code> — not <code>Agent-ready</code>. Full-machine RTO has not been tested, change records are not structured, and the agent evaluation has not been run.</p>
+        <p>There are no customers, revenue, or case studies. Price ranges are one-line hypotheses, not quotes. The next step is three peer dry-runs and three Scorecard trials, not a sales launch.</p>
+        <p><a href="recovery.html">Recovery evidence</a> · <a href="risk.html">Risk register</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <strong>AGENT-READY INFRASTRUCTURE LAB</strong>
+        <p>一个个人 lab：把密钥、知识、备份与恢复做成可检查、可交接的系统。不是企业架构，也不是服务售卖页。</p>
+      </div>
+      <div class="footer-col">
+        <span class="k">METHOD</span>
+        <a href="product.html">2 个 wedge + Scorecard v0</a>
+        <a href="recovery.html">恢复证据</a>
+        <a href="risk.html">残余风险</a>
+      </div>
+      <div class="footer-col">
+        <span class="k">COLOPHON</span>
+        <p>Personal project, not employer.<br>No client data. No real credentials.</p>
+        <p style="margin-top:10px">Last verified 2026-12-04<br>Static MVP / 7 pages</p>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 / KYLIN</span>
+      <span>BUILT WITH EVIDENCE, NOT ADJECTIVES.</span>
+      <span>CONTACT / <a href="mailto:hello@agentreadylab.geis.de5.net">hello@agentreadylab.geis.de5.net</a></span>
+      <span>BUILT BY KYLIN · ZH / EN</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
