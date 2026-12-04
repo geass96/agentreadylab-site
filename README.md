@@ -5,7 +5,7 @@ Public static source for the Agent-ready Infrastructure Lab portfolio.
 - Public URL: `https://agentreadylab.geis.de5.net/`
 - Hosting: Cloudflare proxy in front of a static site on a private VPS; publishing is an operator-only manual step.
 - Author: Kylin
-- Contact: `hello@agentreadylab.geis.de5.net` (placeholder; mail routing is not active yet)
+- Contact: `https://github.com/geass96`
 
 ## What is in this repository
 
